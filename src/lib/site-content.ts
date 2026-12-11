@@ -181,7 +181,7 @@ export const FAQ = [
   },
   {
     q: "Wat kost de hosting?",
-    a: "Wij zetten de hosting gratis voor je op. De hostingkosten zelf (gemiddeld €5–€15/maand) lopen op jouw naam, zodat je altijd eigenaar blijft.",
+    a: "Hosting, SSL en back-ups zitten in elk onderhoudsabonnement, vanaf €30 per maand. Je domein loopt op jouw naam, zodat je altijd eigenaar blijft.",
   },
   {
     q: "Krijg ik ook een zakelijk e-mailadres?",
@@ -201,7 +201,7 @@ export const FAQ = [
   },
   {
     q: "Betaal ik alles vooraf?",
-    a: "Nee. Wij werken met 50% aanbetaling bij akkoord en 50% bij oplevering.",
+    a: "Nee. Wij werken met 50% aanbetaling bij akkoord en 50% bij oplevering. De website gaat live zodra die tweede betaling binnen is.",
   },
 ] as const;
 

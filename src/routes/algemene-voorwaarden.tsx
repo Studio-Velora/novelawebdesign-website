@@ -35,8 +35,8 @@ function AlgemeneVoorwaarden() {
               93792816).
             </p>
             <p>
-              <strong>Opdrachtgever:</strong> de natuurlijke of rechtspersoon die een opdracht
-              verstrekt aan Novela Webdesign.
+              <strong>Opdrachtgever:</strong> de natuurlijke of rechtspersoon die handelt in de
+              uitoefening van een beroep of bedrijf en een opdracht verstrekt aan Novela Webdesign.
             </p>
             <p>
               <strong>Overeenkomst:</strong> de schriftelijke offerte, opdrachtbevestiging of
@@ -49,6 +49,11 @@ function AlgemeneVoorwaarden() {
             <p>
               Deze algemene voorwaarden zijn van toepassing op alle offertes, overeenkomsten en
               leveringen van Novela Webdesign, tenzij schriftelijk anders overeengekomen.
+            </p>
+            <p className="mt-2">
+              Novela Webdesign werkt uitsluitend voor zakelijke opdrachtgevers (ondernemers,
+              waaronder zzp'ers en eenmanszaken, en organisaties). Particulieren (consumenten)
+              kunnen geen opdracht verstrekken.
             </p>
           </Reveal>
 
@@ -64,12 +69,22 @@ function AlgemeneVoorwaarden() {
             <h2 className="font-display text-2xl text-ink mb-3">4. Betaling</h2>
             <p>
               Novela Webdesign hanteert standaard een aanbetaling van 50% bij start van de
-              werkzaamheden. Het restant wordt gefactureerd bij oplevering. Betalingstermijn is 14
-              dagen na factuurdatum, tenzij anders overeengekomen.
+              werkzaamheden. Het restant (50%) wordt gefactureerd zodra de opdrachtgever het
+              eindresultaat heeft goedgekeurd. De website gaat live en het domein wordt gekoppeld
+              nadat het restant is betaald. Betalingstermijn is 14 dagen na factuurdatum, tenzij
+              anders overeengekomen.
             </p>
             <p className="mt-2">
               Bij te late betaling is de opdrachtgever in verzuim. Novela Webdesign behoudt zich het
               recht voor om vanaf dat moment wettelijke rente in rekening te brengen.
+            </p>
+            <p className="mt-2">
+              Bij uitblijven van betaling na de vervaldatum stuurt Novela Webdesign per e-mail een
+              herinnering. Blijft betaling daarna uit, dan volgt een laatste e-mail met een termijn
+              van 7 dagen. Is er na het verstrijken van die termijn nog niet betaald, dan mag Novela
+              Webdesign de website offline halen en de werkzaamheden opschorten. De website wordt
+              niet verwijderd en wordt weer online gezet zodra de volledige betaling, inclusief
+              eventuele rente en incassokosten, is ontvangen.
             </p>
           </Reveal>
 
@@ -109,7 +124,19 @@ function AlgemeneVoorwaarden() {
             <p>
               Na oplevering ontvangt de opdrachtgever 30 dagen gratis support voor bugs en kleine
               aanpassingen. Daarna is een onderhoudsabonnement af te sluiten of wordt gewerkt op
-              basis van uurtarief (€50 per uur).
+              basis van uurtarief (€85 per uur, vooraf geschat en uitgevoerd na akkoord).
+            </p>
+            <p className="mt-2">
+              Een onderhoudsabonnement wordt aangegaan voor onbepaalde tijd en start nadat het
+              restant van de opdracht is betaald. De opzegtermijn is 1 maand en opzeggen kan per
+              e-mail. Bij betalingsachterstand is het bovenstaande over offline halen ook op het
+              abonnement van toepassing.
+            </p>
+            <p className="mt-2">
+              Na opzegging stopt de hosting per einddatum van het abonnement. De opdrachtgever
+              ontvangt kosteloos de code van de website (als export of door overdracht van de
+              repository) en blijft eigenaar van domein en eventuele externe accounts. Novela
+              Webdesign bewaart nog 30 dagen een back-up en verwijdert daarna de gegevens.
             </p>
           </Reveal>
 
