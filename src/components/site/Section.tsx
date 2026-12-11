@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 
 export function SectionLabel({ children }: { children: ReactNode }) {
   return (
-    <div className="section-label flex items-center gap-4 text-base uppercase tracking-[0.24em] text-ink-soft md:text-lg xl:text-xl">
+    <div className="section-label flex items-center gap-4 text-base uppercase tracking-[0.2em] text-ink-soft md:text-lg xl:text-xl">
       <span className="h-px w-10 bg-ink-soft md:w-12" />
       {children}
     </div>

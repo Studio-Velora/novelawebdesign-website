@@ -69,13 +69,13 @@ export const PROCESS = [
     n: "01",
     day: "Dag 1",
     title: "Gratis intake",
-    body: "Ik kom gewoon bij je langs — met echte koekjes. Wij bespreken wat je bedrijf doet en wat de site moet bereiken.",
+    body: "Wij komen gewoon bij je langs, met echte koekjes. Wij bespreken wat je bedrijf doet en wat de site moet bereiken.",
   },
   {
     n: "02",
     day: "Dag 1–2",
     title: "Akkoord & direct aan de slag",
-    body: "Heldere offerte met vaste prijs. Bij akkoord regel ik ter plekke je domein en zakelijke e-mail — klaar binnen 30 minuten.",
+    body: "Heldere offerte met vaste prijs. Bij akkoord regelen wij ter plekke je domein en zakelijke e-mail. Dat is klaar binnen 30 minuten.",
   },
   {
     n: "03",
@@ -169,7 +169,7 @@ export const TESTIMONIALS = [
 
 export const PROMISES = [
   ["Vaste prijzen", "Je weet vooraf exact wat het kost."],
-  ["2 revisierondes", "Het wordt precies zoals jij het wil."],
+  ["2 revisierondes", "Het wordt precies zoals jij het wilt."],
   ["30 dagen support", "Bugs lossen wij binnen 24 uur op — gratis."],
   ["Jouw eigendom", "100% van jou. Geen lock-in."],
 ] as const;
@@ -193,11 +193,11 @@ export const FAQ = [
   },
   {
     q: "Doen jullie ook SEO?",
-    a: "Bij elke website is een SEO-basis inbegrepen — inclusief de basis voor GEO en AEO, zodat je ook vindbaar bent in AI-zoekmachines. Wil je verder groeien, dan bieden wij doorlopende SEO, GEO, adverteren (SEA) en social media advertising.",
+    a: "Bij elke website is een SEO-basis inbegrepen — inclusief de basis voor GEO en AEO, zodat je ook vindbaar bent in AI-zoekmachines. Wil je verder groeien, dan bieden wij doorlopende SEO, GEO, adverteren op Google (SEA) en social media advertising.",
   },
   {
     q: "Wat is GEO en waarom is het belangrijk?",
-    a: "GEO (Generative Engine Optimization) zorgt dat je bedrijf ook genoemd en aanbevolen wordt in AI-antwoorden — denk aan ChatGPT, Perplexity en Google's AI-overzichten. Steeds meer mensen zoeken zo, en wij richten je site zo in dat AI-zoekmachines je goed begrijpen en doorverwijzen.",
+    a: "GEO (Generative Engine Optimization) zorgt dat je bedrijf ook genoemd en aanbevolen wordt in AI-antwoorden — denk aan ChatGPT, Perplexity en AI-overzichten van Google. Steeds meer mensen zoeken zo, en wij richten je site zo in dat AI-zoekmachines je goed begrijpen en doorverwijzen.",
   },
   {
     q: "Betaal ik alles vooraf?",
@@ -207,12 +207,12 @@ export const FAQ = [
 
 export const SEO_STEPS = [
   ["01", "Zoekwoordenonderzoek", "Wij achterhalen waar jouw klanten écht op zoeken."],
-  ["02", "Technische SEO", "Snelle laadtijd, nette code en mobiel-first."],
+  ["02", "Technische SEO", "Snelle laadtijd, nette code en mobile-first."],
   ["03", "Lokale SEO", "Google Bedrijfsprofiel en lokale vindbaarheid."],
   [
     "04",
     "GEO & AEO",
-    "Ook gevonden worden in AI-antwoorden van ChatGPT, Perplexity en Google's AI-overzichten.",
+    "Ook gevonden worden in AI-antwoorden van ChatGPT, Perplexity en AI-overzichten van Google.",
   ],
   ["05", "Content & meten", "Sterke teksten en Search Console."],
 ] as const;

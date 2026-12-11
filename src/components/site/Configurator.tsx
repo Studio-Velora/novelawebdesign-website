@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { I, MOGELIJKHEDEN, type Mog } from "@/lib/mogelijkheden-data";
+import { UITLEG, naamVan } from "@/lib/mogelijkheden-uitleg";
 
 /* Let op: styles.css dwingt de lettergrootte van main p/a/li/button/label af.
    De mockup gebruikt daarom alleen div/span, geschaald met cqw (container-eenheden). */
@@ -416,91 +417,6 @@ function LiveSite({
   );
 }
 
-const UITLEG: Record<string, { naam: string; uitleg: string }> = {
-  Afspraakmodule: {
-    naam: "Online afspraken",
-    uitleg: "Klanten kiezen zelf een tijdstip. Jij hoeft niet meer te bellen.",
-  },
-  "Online reserveringen": {
-    naam: "Reserveren",
-    uitleg: "Gasten reserveren online een tafel of plek.",
-  },
-  "WhatsApp-knop": { naam: "WhatsApp-knop", uitleg: "Eén tik en een klant stuurt je een appje." },
-  "Live chat": {
-    naam: "Chatten met bezoekers",
-    uitleg: "Je beantwoordt vragen terwijl iemand op je site zit.",
-  },
-  "AI chatbot": {
-    naam: "Slimme assistent",
-    uitleg: "Beantwoordt veelgestelde vragen, ook 's nachts.",
-  },
-  "Reviews tonen": {
-    naam: "Beoordelingen laten zien",
-    uitleg: "Je beste Google-reviews staan vanzelf op je site.",
-  },
-  "Google Maps": {
-    naam: "Kaart met route",
-    uitleg: "Klanten vinden je adres en plannen zo de route.",
-  },
-  Webshop: {
-    naam: "Producten online verkopen",
-    uitleg: "Een winkel op je site, met winkelmandje.",
-  },
-  "iDEAL & online betalen": {
-    naam: "Online betalen",
-    uitleg: "Klanten betalen direct, bijvoorbeeld met iDEAL.",
-  },
-  Factuurmodule: {
-    naam: "Automatische facturen",
-    uitleg: "Na een betaling krijgt je klant meteen een factuur.",
-  },
-  "Geautomatiseerde e-mails": {
-    naam: "Automatische mailtjes",
-    uitleg: "Bevestigingen en herinneringen gaan vanzelf de deur uit.",
-  },
-  Analytics: {
-    naam: "Zien wie je site bezoekt",
-    uitleg: "Je ziet hoeveel mensen komen en wat ze bekijken.",
-  },
-  Nieuwsbrief: {
-    naam: "Nieuwsbrief",
-    uitleg: "Bezoekers laten hun e-mail achter, zodat jij ze kunt mailen.",
-  },
-  "AI-vindbaarheid (GEO)": {
-    naam: "Gevonden worden in ChatGPT",
-    uitleg: "Zodat ook mensen die aan AI vragen stellen jou tegenkomen.",
-  },
-  "API koppelingen": {
-    naam: "Koppelen met andere programma's",
-    uitleg: "Je site praat met bijvoorbeeld je boekhouding of kassa.",
-  },
-  "CMS — zelf aanpassen": {
-    naam: "Zelf teksten aanpassen",
-    uitleg: "Je wijzigt zelf teksten en foto's, zonder te programmeren.",
-  },
-  "Blog & nieuws": {
-    naam: "Nieuwsberichten plaatsen",
-    uitleg: "Deel nieuws en tips. Goed voor je vindbaarheid.",
-  },
-  Klantportaal: {
-    naam: "Persoonlijke klantomgeving",
-    uitleg: "Klanten zien hun eigen documenten en afspraken.",
-  },
-  Loginomgeving: {
-    naam: "Inloggen voor klanten",
-    uitleg: "Een beveiligd deel van je site voor ingelogde mensen.",
-  },
-  "Admin dashboard": {
-    naam: "Beheerpaneel",
-    uitleg: "Eén overzicht waar je alles van je site beheert.",
-  },
-  "Meertalige website": {
-    naam: "Meerdere talen",
-    uitleg: "Je site in bijvoorbeeld Nederlands en Engels.",
-  },
-};
-const naamVan = (t: string) => UITLEG[t]?.naam ?? t;
-
 const PRESETS: { naam: string; uitleg: string; keuzes: string[] }[] = [
   {
     naam: "Kapper of salon",
@@ -639,7 +555,7 @@ export function Configurator() {
         <div ref={kaartRef} className="order-2 min-w-0 lg:order-1">
           {/* voortgang */}
           <div className="flex items-center justify-between gap-4 text-sm text-ink-soft">
-            <span className="font-semibold uppercase tracking-[0.16em]">
+            <span className="uppercase tracking-[0.2em]">
               {stap === TOTAAL - 1 ? "Overzicht" : `Stap ${stap + 1} van ${TOTAAL - 1}`}
             </span>
             <span className="tabular-nums">
@@ -668,7 +584,7 @@ export function Configurator() {
             >
               {stap === 0 && (
                 <>
-                  <h2 className="font-display text-4xl leading-[1.05] text-ink md:text-5xl">
+                  <h2 className="font-display text-3xl leading-[1.05] text-ink md:text-4xl">
                     Wat voor bedrijf heb je?
                   </h2>
                   <p className="mt-3 max-w-lg text-ink-soft">
@@ -706,7 +622,7 @@ export function Configurator() {
 
               {groep && (
                 <>
-                  <h2 className="font-display text-4xl leading-[1.05] text-ink md:text-5xl">
+                  <h2 className="font-display text-3xl leading-[1.05] text-ink md:text-4xl">
                     {groep.vraag}
                   </h2>
                   <p className="mt-3 max-w-lg text-ink-soft">{groep.hulp}</p>
@@ -763,7 +679,7 @@ export function Configurator() {
 
               {stap === TOTAAL - 1 && (
                 <>
-                  <h2 className="font-display text-4xl leading-[1.05] text-ink md:text-5xl">
+                  <h2 className="font-display text-3xl leading-[1.05] text-ink md:text-4xl">
                     {lijst.length > 0 ? "Dit komt op jouw website." : "Je hebt nog niets gekozen."}
                   </h2>
                   <p className="mt-3 max-w-lg text-ink-soft">
