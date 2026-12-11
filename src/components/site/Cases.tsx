@@ -45,91 +45,15 @@ export function CountUp({ to, prefix = "" }: { to: number; prefix?: string }) {
   );
 }
 
-/* ───────── Impressies van de opgeleverde sites ───────── */
-export function InterieurSite() {
+/* ───────── Schermafdruk van de opgeleverde site ───────── */
+export function Schermafdruk({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="absolute inset-0 flex flex-col bg-[#EFE8DF] text-[#2A211B]">
-      <div className="flex items-center justify-between px-[4cqw] pt-[3cqw]">
-        <span className="font-display text-[3.4cqw]">Yalcin Interieur</span>
-        <span className="flex gap-[3cqw] text-[1.7cqw] opacity-60">
-          <span>Projecten</span>
-          <span>Over</span>
-          <span>Contact</span>
-        </span>
-      </div>
-      <div className="grid flex-1 grid-cols-[1fr_1.35fr] gap-[3cqw] p-[4cqw]">
-        <div className="flex flex-col justify-center">
-          <span className="font-display text-[6.4cqw] leading-[1.02]">
-            Rust in elke <span className="italic text-[#A4572F]">ruimte.</span>
-          </span>
-          <span className="mt-[2cqw] text-[1.9cqw] opacity-70">Interieurstylist in Den Haag.</span>
-          <span className="mt-[3cqw] w-fit rounded-full bg-[#2A211B] px-[3cqw] py-[1.4cqw] text-[1.8cqw] text-white">
-            Bekijk projecten →
-          </span>
-        </div>
-        {/* kamer, getekend met vormen */}
-        <div className="relative overflow-hidden rounded-[2cqw] bg-[#D9C6B0]">
-          <div className="absolute left-[9%] top-[10%] h-[62%] w-[34%] rounded-t-full bg-[#F4ECDF]" />
-          <div className="absolute inset-x-0 bottom-0 h-[28%] bg-[#9C7456]" />
-          <div className="absolute bottom-[17%] right-[8%] h-[24%] w-[56%] rounded-[3cqw_3cqw_1cqw_1cqw] bg-[#A4572F]" />
-          <div className="absolute bottom-[34%] right-[13%] h-[14%] w-[46%] rounded-[2cqw] bg-[#BC6E43]" />
-          <motion.div
-            className="absolute right-[34%] top-0 flex origin-top flex-col items-center"
-            animate={{ rotate: [-3, 3, -3] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <span className="h-[9cqw] w-px bg-[#2A211B]" />
-            <span className="h-[4cqw] w-[9cqw] rounded-t-full bg-[#2A211B]" />
-          </motion.div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function BarberSite() {
-  const tijden = ["09:30", "10:15", "11:00", "13:45", "14:30", "16:00"];
-  const [gekozen, setGekozen] = useState(1);
-  const reduce = useReducedMotion();
-  useEffect(() => {
-    if (reduce) return;
-    const id = setInterval(() => setGekozen((g) => (g + 2) % 6), 1800);
-    return () => clearInterval(id);
-  }, [reduce]);
-
-  return (
-    <div className="absolute inset-0 flex flex-col bg-[#141210] text-[#F3EBDD]">
-      <div className="flex items-center justify-between px-[4cqw] pt-[3cqw]">
-        <span className="font-display text-[3.4cqw] italic">Appies Kniphof</span>
-        <span className="rounded-full bg-[#D6A15B] px-[2.6cqw] py-[1cqw] text-[1.7cqw] font-semibold text-[#141210]">
-          Boek nu
-        </span>
-      </div>
-      <div className="grid flex-1 grid-cols-[1.2fr_1fr] gap-[3cqw] p-[4cqw]">
-        <div className="flex flex-col justify-center">
-          <span className="font-display text-[7cqw] leading-[1]">
-            Scherp geknipt <span className="italic text-[#D6A15B]">in Leiden.</span>
-          </span>
-          <span className="mt-[2cqw] text-[1.9cqw] opacity-60">Ma t/m za · 09:00 – 18:00</span>
-          <span className="mt-[3cqw] h-[1.6cqw] w-[70%] rounded-full bg-[repeating-linear-gradient(115deg,#C8372D_0_1.6cqw,#F3EBDD_1.6cqw_3.2cqw,#2C4A7C_3.2cqw_4.8cqw,#F3EBDD_4.8cqw_6.4cqw)]" />
-        </div>
-        <div className="self-center rounded-[2cqw] bg-[#F3EBDD] p-[3cqw] text-[#141210]">
-          <span className="block text-[2.2cqw] font-semibold">Kies je tijd</span>
-          <span className="mt-[2cqw] grid grid-cols-2 gap-[1.2cqw]">
-            {tijden.map((t, i) => (
-              <span
-                key={t}
-                className={`rounded-[1cqw] py-[1.2cqw] text-center text-[1.9cqw] transition-colors duration-300 ${
-                  i === gekozen ? "bg-[#141210] text-[#D6A15B]" : "bg-black/5"
-                }`}
-              >
-                {t}
-              </span>
-            ))}
-          </span>
-        </div>
-      </div>
-    </div>
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      className="absolute inset-0 h-full w-full object-cover object-left-top"
+    />
   );
 }
 
@@ -236,9 +160,7 @@ export function VoorNa({ url, voor, na }: { url: string; voor: ReactNode; na: Re
         />
         <div className="pointer-events-none absolute inset-0 peer-focus-visible:ring-4 peer-focus-visible:ring-inset peer-focus-visible:ring-accent" />
       </Browser>
-      <div className="mt-3 text-center text-sm text-ink-soft">
-        Sleep om te vergelijken · impressie, geen schermafdruk
-      </div>
+      <div className="mt-3 text-center text-sm text-ink-soft">Sleep om te vergelijken</div>
     </div>
   );
 }

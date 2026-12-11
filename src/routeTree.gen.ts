@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AlgemeneVoorwaardenRouteImport } from './routes/algemene-voorwaarden'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as MogelijkhedenRouteImport } from './routes/mogelijkheden'
+import { Route as MogelijkhedenV2RouteImport } from './routes/mogelijkheden-v2'
 import { Route as OfferteRouteImport } from './routes/offerte'
 import { Route as PakkettenRouteImport } from './routes/pakketten'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
@@ -39,6 +40,11 @@ const ContactRoute = ContactRouteImport.update({
 const MogelijkhedenRoute = MogelijkhedenRouteImport.update({
   id: '/mogelijkheden',
   path: '/mogelijkheden',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MogelijkhedenV2Route = MogelijkhedenV2RouteImport.update({
+  id: '/mogelijkheden-v2',
+  path: '/mogelijkheden-v2',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OfferteRoute = OfferteRouteImport.update({
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/algemene-voorwaarden': typeof AlgemeneVoorwaardenRoute
   '/contact': typeof ContactRoute
   '/mogelijkheden': typeof MogelijkhedenRoute
+  '/mogelijkheden-v2': typeof MogelijkhedenV2Route
   '/offerte': typeof OfferteRoute
   '/pakketten': typeof PakkettenRoute
   '/portfolio': typeof PortfolioRoute
@@ -95,6 +102,7 @@ export interface FileRoutesByTo {
   '/algemene-voorwaarden': typeof AlgemeneVoorwaardenRoute
   '/contact': typeof ContactRoute
   '/mogelijkheden': typeof MogelijkhedenRoute
+  '/mogelijkheden-v2': typeof MogelijkhedenV2Route
   '/offerte': typeof OfferteRoute
   '/pakketten': typeof PakkettenRoute
   '/portfolio': typeof PortfolioRoute
@@ -109,6 +117,7 @@ export interface FileRoutesById {
   '/algemene-voorwaarden': typeof AlgemeneVoorwaardenRoute
   '/contact': typeof ContactRoute
   '/mogelijkheden': typeof MogelijkhedenRoute
+  '/mogelijkheden-v2': typeof MogelijkhedenV2Route
   '/offerte': typeof OfferteRoute
   '/pakketten': typeof PakkettenRoute
   '/portfolio': typeof PortfolioRoute
@@ -124,6 +133,7 @@ export interface FileRouteTypes {
     | '/algemene-voorwaarden'
     | '/contact'
     | '/mogelijkheden'
+    | '/mogelijkheden-v2'
     | '/offerte'
     | '/pakketten'
     | '/portfolio'
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/algemene-voorwaarden'
     | '/contact'
     | '/mogelijkheden'
+    | '/mogelijkheden-v2'
     | '/offerte'
     | '/pakketten'
     | '/portfolio'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/algemene-voorwaarden'
     | '/contact'
     | '/mogelijkheden'
+    | '/mogelijkheden-v2'
     | '/offerte'
     | '/pakketten'
     | '/portfolio'
@@ -164,6 +176,7 @@ export interface RootRouteChildren {
   AlgemeneVoorwaardenRoute: typeof AlgemeneVoorwaardenRoute
   ContactRoute: typeof ContactRoute
   MogelijkhedenRoute: typeof MogelijkhedenRoute
+  MogelijkhedenV2Route: typeof MogelijkhedenV2Route
   OfferteRoute: typeof OfferteRoute
   PakkettenRoute: typeof PakkettenRoute
   PortfolioRoute: typeof PortfolioRoute
@@ -201,6 +214,13 @@ declare module '@tanstack/react-router' {
       path: '/mogelijkheden'
       fullPath: '/mogelijkheden'
       preLoaderRoute: typeof MogelijkhedenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mogelijkheden-v2': {
+      id: '/mogelijkheden-v2'
+      path: '/mogelijkheden-v2'
+      fullPath: '/mogelijkheden-v2'
+      preLoaderRoute: typeof MogelijkhedenV2RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/offerte': {
@@ -260,6 +280,7 @@ const rootRouteChildren: RootRouteChildren = {
   AlgemeneVoorwaardenRoute: AlgemeneVoorwaardenRoute,
   ContactRoute: ContactRoute,
   MogelijkhedenRoute: MogelijkhedenRoute,
+  MogelijkhedenV2Route: MogelijkhedenV2Route,
   OfferteRoute: OfferteRoute,
   PakkettenRoute: PakkettenRoute,
   PortfolioRoute: PortfolioRoute,

@@ -10,10 +10,14 @@ export const Route = createFileRoute("/contact")({
       { title: "Contact — Novela Webdesign" },
       {
         name: "description",
-        content: "Bel, mail of WhatsApp ons. Wij denken vrijblijvend met je mee — zonder verkooppraatjes.",
+        content:
+          "Bel, mail of WhatsApp ons. Wij denken vrijblijvend met je mee — zonder verkooppraatjes.",
       },
       { property: "og:title", content: "Contact — Novela Webdesign" },
-      { property: "og:description", content: "Bereik Novela Webdesign via telefoon, WhatsApp of e-mail." },
+      {
+        property: "og:description",
+        content: "Bereik Novela Webdesign via telefoon, WhatsApp of e-mail.",
+      },
     ],
     links: [{ rel: "canonical", href: "https://www.novelawebdesign.nl/contact" }],
   }),
@@ -27,23 +31,22 @@ function Contact() {
         <div className="mx-auto max-w-[1600px]">
           <SectionLabel>Contact</SectionLabel>
           <h1 className="mt-6 font-display text-6xl leading-[1.02] text-ink md:text-[8rem] xl:text-[9rem] 2xl:text-[10rem]">
-            <RevealWords text="Liever even" />{" "}
-            <br />
+            <RevealWords text="Liever even" /> <br />
             <span className="italic">
               <RevealWords text="sparren?" wordClassName="text-accent" />
             </span>
           </h1>
           <Reveal delay={0.3}>
             <p className="mt-8 max-w-xl text-lg text-ink-soft">
-              Geen idee wat het beste past? Bel of WhatsApp ons gerust. Wij denken
-              vrijblijvend met je mee — zonder verkooppraatjes.
+              Geen idee wat het beste past? Bel of WhatsApp ons gerust. Wij denken vrijblijvend met
+              je mee — zonder verkooppraatjes.
             </p>
           </Reveal>
         </div>
       </section>
 
       <section className="px-6 pb-32 lg:px-12">
-        <div className="mx-auto grid max-w-[1600px] gap-6 md:grid-cols-3">
+        <div className="mx-auto grid max-w-[1600px] gap-6 lg:grid-cols-3">
           <ContactCard
             label="Bel direct"
             value={CONTACT.phone}
@@ -89,16 +92,30 @@ function Contact() {
   );
 }
 
-function ContactCard({ label, value, href, note }: { label: string; value: string; href: string; note: string }) {
+function ContactCard({
+  label,
+  value,
+  href,
+  note,
+}: {
+  label: string;
+  value: string;
+  href: string;
+  note: string;
+}) {
   return (
     <a
       href={href}
       className="group relative overflow-hidden rounded-3xl border border-ink/10 bg-background p-8 transition-all hover:-translate-y-1 hover:border-accent"
     >
       <div className="text-xs uppercase tracking-[0.25em] text-ink-soft">{label}</div>
-      <div className="mt-4 font-display text-3xl text-ink transition-colors group-hover:text-accent">{value}</div>
+      <div className="mt-4 font-display text-2xl text-ink transition-colors [overflow-wrap:anywhere] group-hover:text-accent xl:text-3xl">
+        {value.replace("@", "@\u200B")}
+      </div>
       <div className="mt-3 text-sm text-ink-soft">{note}</div>
-      <div className="mt-12 text-sm text-ink-soft transition-transform group-hover:translate-x-1">→</div>
+      <div className="mt-12 text-sm text-ink-soft transition-transform group-hover:translate-x-1">
+        →
+      </div>
       <div className="pointer-events-none absolute -bottom-10 -right-10 h-32 w-32 rounded-full bg-accent/0 blur-2xl transition-all duration-500 group-hover:bg-accent/40" />
     </a>
   );

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion } from "framer-motion";
 import { CalendarDays, Sparkles } from "lucide-react";
-import { Reveal } from "@/components/site/Reveal";
+import { Reveal, RevealWords } from "@/components/site/Reveal";
 import { RepelText } from "@/components/site/RepelText";
 import { SectionLabel } from "@/components/site/Section";
 
@@ -304,7 +304,7 @@ function Pakketten() {
             aria-label="Kies je pakket."
             className="mt-6 font-display text-6xl leading-[1.02] text-ink md:text-[7rem] xl:text-[8rem]"
           >
-            <RepelText text="Kies je" delay={0.1} /> <br />
+            <RevealWords text="Kies je" /> <br />
             <span className="italic">
               <RepelText text="pakket." className="text-accent" delay={0.4} />
             </span>

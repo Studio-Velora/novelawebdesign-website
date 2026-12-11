@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Magnetic } from "./Magnetic";
 import { HeroShowcase } from "./HeroShowcase";
 import { RepelText } from "./RepelText";
+import { RevealWords } from "./Reveal";
 
 const Hero3D = lazy(() => import("./Hero3D").then((m) => ({ default: m.Hero3D })));
 const HeroWebGL = lazy(() => import("./HeroWebGL").then((m) => ({ default: m.HeroWebGL })));
@@ -43,12 +44,12 @@ export function Hero({ level = 1, ready = true }: { level?: number; ready?: bool
               aria-label="Digitaal webdesign studio."
               className="mt-8 font-display text-[14vw] leading-[1.04] tracking-tight text-ink md:text-[10vw] lg:text-[6.2rem] xl:text-[7.6rem] 2xl:text-[9rem]"
             >
-              <RepelText text="Digitaal" delay={0.1} /> <br />
+              <RevealWords text="Digitaal" /> <br />
               <span className="italic">
                 <RepelText text="webdesign" className="text-accent" delay={0.4} />
               </span>{" "}
               <br />
-              <RepelText text="studio." delay={0.9} />
+              <RevealWords text="studio." />
             </h1>
 
             <motion.p
@@ -65,12 +66,12 @@ export function Hero({ level = 1, ready = true }: { level?: number; ready?: bool
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.3, duration: 0.8 }}
-              className="mt-8 flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-4"
+              className="mt-8 flex flex-wrap items-center gap-4"
             >
               <Magnetic strength={20}>
                 <Link
                   to="/pakketten"
-                  className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-ink px-9 py-5 text-base font-semibold text-background"
+                  className="group relative inline-flex items-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-ink px-7 py-4 text-base font-semibold text-background xl:px-9 xl:py-5"
                 >
                   <span className="absolute inset-0 -translate-y-full bg-accent transition-transform duration-500 group-hover:translate-y-0" />
                   <span className="relative">Bekijk pakketten en prijzen</span>
@@ -82,7 +83,7 @@ export function Hero({ level = 1, ready = true }: { level?: number; ready?: bool
               <Magnetic strength={15}>
                 <Link
                   to="/portfolio"
-                  className="rounded-full border border-ink/20 px-9 py-5 text-base font-semibold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-background"
+                  className="inline-block whitespace-nowrap rounded-full border border-ink/20 px-7 py-4 text-base font-semibold text-ink transition-colors xl:px-9 xl:py-5 hover:border-ink hover:bg-ink hover:text-background"
                 >
                   Bekijk ons werk
                 </Link>

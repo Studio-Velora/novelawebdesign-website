@@ -1,15 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Reveal } from "@/components/site/Reveal";
+import { Reveal, RevealWords } from "@/components/site/Reveal";
 import { RepelText } from "@/components/site/RepelText";
 import {
-  BarberSite,
   CountUp,
-  InterieurSite,
   JouwBedrijf,
+  Schermafdruk,
   VoorAppie,
   VoorNa,
   VoorYalcin,
 } from "@/components/site/Cases";
+import yalcinShot from "@/assets/cases/yalcin-interieur.jpg";
+import appiesShot from "@/assets/cases/appies-kniphof.jpg";
 import { SectionLabel } from "@/components/site/Section";
 
 export const Route = createFileRoute("/portfolio")({
@@ -46,7 +47,7 @@ const STUDIES: Study[] = [
   {
     initials: "YI",
     name: "Yalcin Interieur",
-    sector: "Interieurstylist · Den Haag",
+    sector: "Vloeren, gordijnen & tapijt · Den Haag",
     kpis: [
       { to: 9, label: "Dagen live" },
       { to: 3, prefix: "+", label: "Leads per week" },
@@ -54,7 +55,7 @@ const STUDIES: Study[] = [
     ],
     url: "Yalcin Interieur",
     voor: <VoorYalcin />,
-    na: <InterieurSite />,
+    na: <Schermafdruk src={yalcinShot} alt="De nieuwe website van Yalcin" />,
     uitdaging:
       "Yalcin werkte puur via mond-tot-mondreclame. Geen website, geen online portfolio — en hij verloor opdrachten aan concurrenten die professioneler oogden op Google.",
     oplossing:
@@ -64,7 +65,7 @@ const STUDIES: Study[] = [
   {
     initials: "AK",
     name: "Appies Kniphof",
-    sector: "Barbershop · Leiden",
+    sector: "Dames- en herenkapsalon · Alphen aan den Rijn",
     kpis: [
       { to: 7, label: "Dagen live" },
       { to: 40, prefix: "+", label: "Procent boekingen" },
@@ -72,7 +73,7 @@ const STUDIES: Study[] = [
     ],
     url: "Appies Kniphof",
     voor: <VoorAppie />,
-    na: <BarberSite />,
+    na: <Schermafdruk src={appiesShot} alt="De nieuwe website van Appie's Kniphof" />,
     uitdaging:
       "Appie wilde stoppen met visitekaartjes en losse WhatsApp-boekingen. Klanten konden hem niet vinden op Google; Instagram trok bezoekers maar converteerde niet.",
     oplossing:
@@ -88,11 +89,11 @@ function Portfolio() {
         <div className="mx-auto max-w-[1600px]">
           <SectionLabel>Werk</SectionLabel>
           <h1 className="mt-6 font-display text-6xl leading-[1.02] text-ink md:text-[8rem] xl:text-[9rem] 2xl:text-[10rem]">
-            <RepelText text="Websites" /> <RepelText text="die" delay={0.3} /> <br />
+            <RevealWords text="Websites die" /> <br />
             <span className="italic">
               <RepelText text="resultaat" className="text-accent" delay={0.45} />
             </span>{" "}
-            <RepelText text="leveren." delay={0.8} />
+            <RevealWords text="leveren." />
           </h1>
           <Reveal delay={0.3}>
             <p className="mt-8 max-w-xl text-lg text-ink-soft">

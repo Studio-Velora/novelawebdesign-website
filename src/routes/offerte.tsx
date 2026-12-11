@@ -9,7 +9,8 @@ import { ProgressIndicator } from "@/components/ui/progress-indicator";
 export const Route = createFileRoute("/offerte")({
   validateSearch: (
     search: Record<string, unknown>,
-  ): { pakket?: string; beheer?: string; facturatie?: string } => ({
+  ): { pakket?: string; beheer?: string; facturatie?: string; wensen?: string } => ({
+    wensen: typeof search.wensen === "string" ? search.wensen.slice(0, 600) : undefined,
     pakket: typeof search.pakket === "string" ? search.pakket : undefined,
     beheer: typeof search.beheer === "string" ? search.beheer : undefined,
     facturatie: search.facturatie === "jaarlijks" ? "jaarlijks" : undefined,
@@ -67,6 +68,27 @@ const FEATURES = [
   "CMS / zelf aanpassen",
 ];
 
+// Vertaalt de onderdelen van de mogelijkhedenpagina naar de functies in dit formulier.
+const WENSEN_NAAR_FUNCTIE: Record<string, string> = {
+  Afspraakmodule: "Afspraakmodule",
+  "Online reserveringen": "Online reserveringen",
+  Webshop: "Webshop / betalen",
+  "iDEAL & online betalen": "Webshop / betalen",
+  "Reviews tonen": "Reviews",
+  "Google Maps": "Google Maps",
+  "WhatsApp-knop": "WhatsApp-knop",
+  "Live chat": "Live chat",
+  "AI chatbot": "AI chatbot",
+  Klantportaal: "Klantportaal",
+  Loginomgeving: "Loginomgeving",
+  "Admin dashboard": "Admin dashboard",
+  Nieuwsbrief: "Nieuwsbrief",
+  "Blog & nieuws": "Blog / nieuws",
+  "Meertalige website": "Meertalig",
+  Analytics: "Analytics",
+  "CMS — zelf aanpassen": "CMS / zelf aanpassen",
+};
+
 // ⚠️ PLAK HIER JE GRATIS WEB3FORMS ACCESS KEY (via https://web3forms.com — e-mail: shakir.studiovelora@gmail.com)
 // Zolang dit niet is ingevuld, werkt het formulier wel maar wordt er geen mail verstuurd.
 const WEB3FORMS_KEY = "d225a492-154d-4a96-8be2-eaa01d552447";
@@ -78,18 +100,42 @@ function Offerte() {
     ? ` + ${search.beheer}${search.facturatie === "jaarlijks" ? " (jaarlijks betaald, 20% korting)" : " (maandelijks)"}`
     : "";
 
-  const [step, setStep] = useState(vanuitPakketten ? 2 : 0);
+  const wensen: string[] = ((search.wensen as string | undefined) ?? "")
+    .split(",")
+    .map((w: string) => w.trim())
+    .filter(Boolean)
+    .slice(0, 30);
+  const vanuitWensen = !vanuitPakketten && wensen.length > 0;
+  const functiesUitWensen = Array.from(
+    new Set(
+      wensen
+        .map((w: string) => WENSEN_NAAR_FUNCTIE[w])
+        .filter((f: string | undefined): f is string => !!f),
+    ),
+  );
+
+  const [step, setStep] = useState(vanuitPakketten ? 2 : vanuitWensen ? 1 : 0);
   const [done, setDone] = useState(false);
   const [sending, setSending] = useState(false);
   const [data, setData] = useState({
-    type: search.pakket?.includes("Webshop") ? "Webshop" : search.pakket ? "Website" : "",
-    features: [] as string[],
+    type: search.pakket?.includes("Webshop")
+      ? "Webshop"
+      : search.pakket
+        ? "Website"
+        : vanuitWensen
+          ? functiesUitWensen.includes("Webshop / betalen")
+            ? "Webshop"
+            : "Website"
+          : "",
+    features: functiesUitWensen as string[],
     name: "",
     email: "",
     company: "",
     message: vanuitPakketten
       ? `Gekozen op de pakkettenpagina: ${search.pakket}${beheerTekst}.`
-      : "",
+      : vanuitWensen
+        ? `Gekozen op de mogelijkhedenpagina: ${wensen.join(", ")}.`
+        : "",
   });
 
   const total = 4;
@@ -195,6 +241,12 @@ function Offerte() {
 
       <section className="px-6 pb-32 lg:px-12">
         <div className="mx-auto max-w-[1100px] space-y-4">
+          {vanuitWensen && !done && (
+            <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-accent/30 bg-accent/5 px-5 py-3 text-sm text-ink">
+              <span className="font-semibold text-accent">Jouw keuzes staan al ingevuld:</span>
+              <span>{wensen.join(", ")}</span>
+            </div>
+          )}
           {vanuitPakketten && !done && (
             <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-accent/30 bg-accent/5 px-5 py-3 text-sm text-ink">
               <span className="font-semibold text-accent">Gekozen:</span>

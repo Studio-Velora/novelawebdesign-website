@@ -22,14 +22,14 @@ export function Header() {
           <span className="font-display text-3xl tracking-tight text-ink">novela</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) => {
             const isActive = pathname === n.to;
             return (
               <Magnetic key={n.to} strength={10}>
                 <Link
                   to={n.to}
-                  className="group relative px-4 py-2 text-base text-ink"
+                  className="group relative px-3 py-2 text-base text-ink xl:px-4"
                   activeProps={{ className: "text-accent" }}
                 >
                   <span>{n.label}</span>
@@ -44,17 +44,17 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-4 lg:flex">
           <a
             href="tel:+31611277632"
-            className="text-sm text-ink-soft hover:text-accent transition-colors"
+            className="hidden whitespace-nowrap text-sm text-ink-soft transition-colors hover:text-accent xl:block"
           >
             +31 6 11 27 76 32
           </a>
           <Magnetic strength={15}>
             <Link
               to="/pakketten"
-              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-background"
+              className="group relative inline-flex items-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-background"
             >
               <span className="absolute inset-0 -translate-y-full bg-accent transition-transform duration-500 group-hover:translate-y-0" />
               <span className="relative">Bekijk pakketten</span>
@@ -65,7 +65,7 @@ export function Header() {
           </Magnetic>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <Link
             to="/offerte"
             className="inline-flex h-11 items-center rounded-full bg-accent-deep px-4 text-sm font-semibold text-white"
@@ -91,7 +91,7 @@ export function Header() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-ink/10 md:hidden"
+            className="overflow-hidden border-t border-ink/10 lg:hidden"
           >
             <nav className="flex flex-col gap-1 px-6 py-6">
               {NAV.map((n) => (

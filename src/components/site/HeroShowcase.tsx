@@ -248,11 +248,7 @@ export function HeroShowcase() {
         </div>
 
         {/* zwevende chips met diepte */}
-        <Chip
-          className="-left-1 top-[14%] scale-90 sm:-left-12 sm:scale-100"
-          depth={90}
-          delay={1.4}
-        >
+        <Chip className="-left-1 -bottom-5 hidden sm:-left-8 sm:block" depth={90} delay={1.4}>
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/15 font-display text-sm font-bold text-emerald-700">
             <Smartphone className="h-4 w-4" aria-hidden />
           </span>
@@ -263,7 +259,7 @@ export function HeroShowcase() {
         </Chip>
 
         <Chip
-          className="-right-1 top-[-7%] scale-90 sm:-right-8 sm:top-[-4%] sm:scale-100"
+          className="-right-1 top-[-11%] scale-90 sm:-right-8 sm:top-[-12%] sm:scale-100"
           depth={130}
           delay={1.7}
         >

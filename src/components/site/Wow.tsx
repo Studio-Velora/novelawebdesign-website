@@ -127,11 +127,13 @@ export function SpotlightCard({
   className = "",
   dark = false,
   tilt = false,
+  innerClassName = "",
 }: {
   children: ReactNode;
   className?: string;
   dark?: boolean;
   tilt?: boolean;
+  innerClassName?: string;
 }) {
   const rxRaw = useMotionValue(0);
   const ryRaw = useMotionValue(0);
@@ -140,13 +142,11 @@ export function SpotlightCard({
   const ref = useRef<HTMLDivElement>(null);
   const mx = useMotionValue(-300);
   const my = useMotionValue(-300);
-  const bg = useTransform(
-    [mx, my] as MotionValue<number>[],
-    ([x, y]: number[]) =>
-      `radial-gradient(360px circle at ${x}px ${y}px, ${
-        dark ? "rgba(233,79,55,0.28)" : "rgba(233,79,55,0.16)"
-      }, transparent 70%)`,
-  );
+  const bg = useTransform([mx, my] as MotionValue<number>[], ([x, y]: number[]) => {
+    const spot = dark ? "rgba(233,79,55,0.34)" : "rgba(233,79,55,0.2)";
+    const base = dark ? "rgba(233,79,55,0.16)" : "rgba(233,79,55,0.09)";
+    return `radial-gradient(520px circle at ${x}px ${y}px, ${spot}, transparent 70%), linear-gradient(${base}, ${base})`;
+  });
 
   return (
     <motion.div
@@ -167,7 +167,7 @@ export function SpotlightCard({
         rxRaw.set(0);
         ryRaw.set(0);
       }}
-      className={`group relative ${className}`}
+      className={`group relative h-full ${className}`}
       style={tilt ? { rotateX: rx, rotateY: ry, transformPerspective: 800 } : undefined}
     >
       <motion.div
@@ -175,7 +175,7 @@ export function SpotlightCard({
         style={{ background: bg }}
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       />
-      <div className="relative">{children}</div>
+      <div className={`relative ${innerClassName}`}>{children}</div>
     </motion.div>
   );
 }
