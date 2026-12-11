@@ -22,7 +22,6 @@ export function ProgressIndicator({ step, total = 4, canNext, sending, onNext, o
 
   return (
     <div className="flex flex-col gap-6">
-
       {/* Stappen: label + stip in dezelfde kolom, dus altijd uitgelijnd */}
       <div className="relative grid grid-cols-4">
         {/* Track + fill, op de hoogte van de stippen */}
@@ -36,11 +35,15 @@ export function ProgressIndicator({ step, total = 4, canNext, sending, onNext, o
         {STEP_LABELS.map((label, i) => {
           const n = i + 1;
           return (
-            <div key={label} className="flex flex-col items-center gap-3">
+            <div
+              key={label}
+              className="flex flex-col items-center gap-3"
+              aria-current={n === step ? "step" : undefined}
+            >
               <span
                 className={cn(
                   "text-center text-[0.7rem] uppercase tracking-[0.12em] transition-colors duration-300",
-                  n === step ? "font-medium text-ink" : "text-ink/30"
+                  n === step ? "font-medium text-ink" : "text-ink/55",
                 )}
               >
                 {label}
@@ -51,7 +54,7 @@ export function ProgressIndicator({ step, total = 4, canNext, sending, onNext, o
                   transition={{ type: "spring", stiffness: 400, damping: 20 }}
                   className={cn(
                     "h-2.5 w-2.5 rounded-full transition-colors duration-300",
-                    n <= step ? "bg-ink" : "bg-ink/20"
+                    n <= step ? "bg-ink" : "bg-ink/20",
                   )}
                 />
               </div>
@@ -68,15 +71,18 @@ export function ProgressIndicator({ step, total = 4, canNext, sending, onNext, o
             animate={{ opacity: 1, width: "auto" }}
             transition={{ type: "spring", stiffness: 400, damping: 20 }}
             onClick={onPrev}
-            className="shrink-0 rounded-full bg-ink/5 px-5 py-3 text-sm text-ink-soft transition-colors hover:bg-ink/10"
+            type="button"
+            aria-label="Vorige stap"
+            className="min-h-11 shrink-0 rounded-full bg-ink/5 px-5 py-3 text-sm text-ink-soft transition-colors hover:bg-ink/10"
           >
             ←
           </motion.button>
         )}
         <button
           onClick={onNext}
+          type="button"
           disabled={!canNext || sending}
-          className="group relative inline-flex flex-1 items-center justify-center gap-2 overflow-hidden rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-background transition-colors disabled:opacity-30"
+          className="group relative inline-flex min-h-11 flex-1 items-center justify-center gap-2 overflow-hidden rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-background transition-colors disabled:opacity-30"
         >
           <span className="absolute inset-0 -translate-y-full bg-accent transition-transform duration-500 group-hover:translate-y-0" />
           <span className="relative flex items-center gap-2">
@@ -89,7 +95,7 @@ export function ProgressIndicator({ step, total = 4, canNext, sending, onNext, o
                 <CircleCheck size={16} />
               </motion.span>
             )}
-            {sending ? "Versturen…" : isLast ? "Plan gesprek" : "Volgende"}
+            {sending ? "Versturen…" : isLast ? "Verstuur aanvraag" : "Volgende"}
           </span>
         </button>
       </div>
