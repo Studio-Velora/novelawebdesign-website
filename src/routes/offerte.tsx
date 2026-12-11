@@ -1,22 +1,29 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Reveal, RevealWords } from "@/components/site/Reveal";
+import { RepelText } from "@/components/site/RepelText";
 import { SectionLabel } from "@/components/site/Section";
 import { Magnetic } from "@/components/site/Magnetic";
 import { ProgressIndicator } from "@/components/ui/progress-indicator";
+import { WEB3FORMS_KEY } from "@/lib/web3forms";
 
 export const Route = createFileRoute("/offerte")({
-  validateSearch: (search: Record<string, unknown>): { pakket?: string; beheer?: string } => ({
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { pakket?: string; beheer?: string; facturatie?: string; wensen?: string } => ({
+    wensen: typeof search.wensen === "string" ? search.wensen.slice(0, 600) : undefined,
     pakket: typeof search.pakket === "string" ? search.pakket : undefined,
     beheer: typeof search.beheer === "string" ? search.beheer : undefined,
+    facturatie: search.facturatie === "jaarlijks" ? "jaarlijks" : undefined,
   }),
   head: () => ({
     meta: [
       { title: "Offerte aanvragen — Novela Webdesign" },
       {
         name: "description",
-        content: "Vraag een vrijblijvende offerte aan. Geen verplichtingen, gewoon een eerlijk plan.",
+        content:
+          "Vraag een vrijblijvende offerte aan. Geen verplichtingen, gewoon een eerlijk plan.",
       },
       { property: "og:title", content: "Offerte aanvragen — Novela Webdesign" },
       { property: "og:description", content: "In 3 stappen een vrijblijvende offerte op maat." },
@@ -27,38 +34,128 @@ export const Route = createFileRoute("/offerte")({
 });
 
 const PROJECT_TYPES: { label: string; desc: string }[] = [
-  { label: "Website", desc: "Professionele zakelijke website — mobiel-vriendelijk en SEO-klaar opgeleverd." },
-  { label: "Webshop", desc: "Online verkopen met productbeheer en betaling via iDEAL, Stripe & Mollie." },
-  { label: "SEO", desc: "Beter te vinden in Google: zoekwoorden, techniek en lokale vindbaarheid." },
-  { label: "Iets anders", desc: "Maatwerk of even sparren? Vertel het ons, wij denken vrijblijvend mee." },
+  {
+    label: "Website",
+    desc: "Professionele zakelijke website — mobiel-vriendelijk en SEO-klaar opgeleverd.",
+  },
+  {
+    label: "Webshop",
+    desc: "Online verkopen met productbeheer en betaling via iDEAL, Stripe & Mollie.",
+  },
+  {
+    label: "SEO",
+    desc: "Beter te vinden in Google: zoekwoorden, techniek en lokale vindbaarheid.",
+  },
+  {
+    label: "Iets anders",
+    desc: "Maatwerk of even sparren? Vertel het ons, wij denken vrijblijvend mee.",
+  },
 ];
 const FEATURES = [
-  "Afspraakmodule", "Online reserveringen", "Webshop / betalen", "Reviews",
-  "Google Maps", "WhatsApp-knop", "Live chat", "AI chatbot", "Klantportaal",
-  "Loginomgeving", "Admin dashboard", "Nieuwsbrief", "Blog / nieuws",
-  "Meertalig", "Analytics", "CMS / zelf aanpassen",
+  "Afspraakmodule",
+  "Online reserveringen",
+  "Webshop / betalen",
+  "Reviews",
+  "Google Maps",
+  "WhatsApp-knop",
+  "Live chat",
+  "AI chatbot",
+  "Klantportaal",
+  "Loginomgeving",
+  "Admin dashboard",
+  "Nieuwsbrief",
+  "Blog / nieuws",
+  "Meertalig",
+  "Analytics",
+  "CMS / zelf aanpassen",
 ];
 
-// ⚠️ PLAK HIER JE GRATIS WEB3FORMS ACCESS KEY (via https://web3forms.com — e-mail: shakir.studiovelora@gmail.com)
-// Zolang dit niet is ingevuld, werkt het formulier wel maar wordt er geen mail verstuurd.
-const WEB3FORMS_KEY = "d225a492-154d-4a96-8be2-eaa01d552447";
+// Begrijpelijke namen voor wie niet vertrouwd is met vakjargon. De mail naar ons behoudt de technische naam.
+const FUNCTIE_LABEL: Record<string, string> = {
+  Afspraakmodule: "Online afspraken",
+  "Online reserveringen": "Reserveren",
+  "Webshop / betalen": "Verkopen en betalen",
+  Reviews: "Beoordelingen laten zien",
+  "Google Maps": "Kaart met route",
+  "WhatsApp-knop": "WhatsApp-knop",
+  "Live chat": "Chatten met bezoekers",
+  "AI chatbot": "Slimme assistent",
+  Klantportaal: "Klantomgeving",
+  Loginomgeving: "Inloggen voor klanten",
+  "Admin dashboard": "Beheerpaneel",
+  Nieuwsbrief: "Nieuwsbrief",
+  "Blog / nieuws": "Nieuwsberichten",
+  Meertalig: "Meerdere talen",
+  Analytics: "Zien wie je site bezoekt",
+  "CMS / zelf aanpassen": "Zelf teksten aanpassen",
+};
+
+// Vertaalt de onderdelen van de mogelijkhedenpagina naar de functies in dit formulier.
+const WENSEN_NAAR_FUNCTIE: Record<string, string> = {
+  Afspraakmodule: "Afspraakmodule",
+  "Online reserveringen": "Online reserveringen",
+  Webshop: "Webshop / betalen",
+  "iDEAL & online betalen": "Webshop / betalen",
+  "Reviews tonen": "Reviews",
+  "Google Maps": "Google Maps",
+  "WhatsApp-knop": "WhatsApp-knop",
+  "Live chat": "Live chat",
+  "AI chatbot": "AI chatbot",
+  Klantportaal: "Klantportaal",
+  Loginomgeving: "Loginomgeving",
+  "Admin dashboard": "Admin dashboard",
+  Nieuwsbrief: "Nieuwsbrief",
+  "Blog & nieuws": "Blog / nieuws",
+  "Meertalige website": "Meertalig",
+  Analytics: "Analytics",
+  "CMS — zelf aanpassen": "CMS / zelf aanpassen",
+};
 
 function Offerte() {
   const search = Route.useSearch();
   const vanuitPakketten = !!search.pakket;
+  const beheerTekst = search.beheer
+    ? ` + ${search.beheer}${search.facturatie === "jaarlijks" ? " (jaarlijks betaald, 20% korting)" : " (maandelijks)"}`
+    : "";
 
-  const [step, setStep] = useState(vanuitPakketten ? 2 : 0);
+  const wensen: string[] = ((search.wensen as string | undefined) ?? "")
+    .split(",")
+    .map((w: string) => w.trim())
+    .filter(Boolean)
+    .slice(0, 30);
+  const vanuitWensen = !vanuitPakketten && wensen.length > 0;
+  const functiesUitWensen = Array.from(
+    new Set(
+      wensen
+        .map((w: string) => WENSEN_NAAR_FUNCTIE[w])
+        .filter((f: string | undefined): f is string => !!f),
+    ),
+  );
+
+  const [step, setStep] = useState(vanuitPakketten ? 2 : vanuitWensen ? 1 : 0);
   const [done, setDone] = useState(false);
   const [sending, setSending] = useState(false);
+  const [verzendFout, setVerzendFout] = useState(false);
   const [data, setData] = useState({
-    type: search.pakket?.includes("Webshop") ? "Webshop" : search.pakket ? "Website" : "",
-    features: [] as string[],
+    type: search.pakket?.includes("Webshop")
+      ? "Webshop"
+      : search.pakket
+        ? "Website"
+        : vanuitWensen
+          ? functiesUitWensen.includes("Webshop / betalen")
+            ? "Webshop"
+            : "Website"
+          : "",
+    features: functiesUitWensen as string[],
     name: "",
     email: "",
     company: "",
+    phone: "",
     message: vanuitPakketten
-      ? `Gekozen op de pakkettenpagina: ${search.pakket}${search.beheer ? ` + ${search.beheer}` : ""}.`
-      : "",
+      ? `Gekozen op de pakkettenpagina: ${search.pakket}${beheerTekst}.`
+      : vanuitWensen
+        ? `Gekozen op de mogelijkhedenpagina: ${wensen.join(", ")}.`
+        : "",
   });
 
   const total = 4;
@@ -78,9 +175,7 @@ function Offerte() {
   function toggleFeature(f: string) {
     setData((d) => ({
       ...d,
-      features: d.features.includes(f)
-        ? d.features.filter((x) => x !== f)
-        : [...d.features, f],
+      features: d.features.includes(f) ? d.features.filter((x) => x !== f) : [...d.features, f],
     }));
   }
 
@@ -93,6 +188,7 @@ function Offerte() {
       Naam: data.name,
       Email: data.email,
       Bedrijf: data.company,
+      Telefoon: data.phone,
       Project: data.type,
       Functies: data.features.join(", "),
       Bericht: data.message,
@@ -103,15 +199,18 @@ function Offerte() {
       return;
     }
     setSending(true);
+    setVerzendFout(false);
     try {
-      await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
       });
+      const data = (await res.json().catch(() => null)) as { success?: boolean } | null;
+      if (!res.ok || data?.success === false) throw new Error("submit_failed");
       setDone(true);
     } catch {
-      alert("Er ging iets mis met versturen. Bel of app ons gerust op +31 6 11 27 76 32.");
+      setVerzendFout(true);
     } finally {
       setSending(false);
     }
@@ -129,9 +228,10 @@ function Offerte() {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
   }
 
-  const emailError = step === 3 && data.email.length > 0 && !isValidEmail(data.email)
-    ? "Vul een geldig e-mailadres in"
-    : "";
+  const emailError =
+    step === 3 && data.email.length > 0 && !isValidEmail(data.email)
+      ? "Vul een geldig e-mailadres in"
+      : "";
 
   const canNext =
     (step === 0 && !!data.type) ||
@@ -146,15 +246,16 @@ function Offerte() {
           <SectionLabel>Offerte</SectionLabel>
           <h1 className="mt-6 font-display text-5xl leading-[1.02] text-ink md:text-7xl xl:text-8xl 2xl:text-[9rem]">
             <RevealWords text="Vraag een" />{" "}
-            <span className="italic"><RevealWords text="vrijblijvende" wordClassName="text-accent" /></span>
-            {" "}
+            <span className="italic">
+              <RepelText text="vrijblijvende" className="text-accent" delay={0.4} />
+            </span>{" "}
             <br />
             <RevealWords text="offerte aan." />
           </h1>
           <Reveal delay={0.2}>
             <p className="mt-6 max-w-xl text-lg text-ink-soft">
-              Geen verplichtingen, geen verkooppraatjes — gewoon een eerlijk plan.
-              Een paar korte stappen, daarna plannen wij een gesprek.
+              Geen verplichtingen, geen verkooppraatjes — gewoon een eerlijk plan. Een paar korte
+              stappen, daarna plannen wij een gesprek.
             </p>
           </Reveal>
         </div>
@@ -162,19 +263,27 @@ function Offerte() {
 
       <section className="px-6 pb-32 lg:px-12">
         <div className="mx-auto max-w-[1100px] space-y-4">
-
+          {vanuitWensen && !done && (
+            <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-accent/30 bg-accent/5 px-5 py-3 text-sm text-ink">
+              <span className="font-semibold text-accent">Jouw keuzes staan al ingevuld:</span>
+              <span>{wensen.join(", ")}</span>
+            </div>
+          )}
           {vanuitPakketten && !done && (
             <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-accent/30 bg-accent/5 px-5 py-3 text-sm text-ink">
               <span className="font-semibold text-accent">Gekozen:</span>
               <span>
                 {search.pakket}
-                {search.beheer ? ` + ${search.beheer}` : ""}
+                {beheerTekst}
               </span>
             </div>
           )}
 
           {/* Stap content — alleen dit blok animeert per stap */}
-          <div ref={formRef} className="overflow-hidden rounded-3xl border border-ink/10 bg-background">
+          <div
+            ref={formRef}
+            className="overflow-hidden rounded-3xl border border-ink/10 bg-background"
+          >
             <div className="p-8 md:p-14 min-h-[480px]">
               <AnimatePresence mode="wait">
                 {done ? (
@@ -189,9 +298,12 @@ function Offerte() {
                     <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-accent text-3xl text-accent-foreground">
                       ✓
                     </div>
-                    <h2 className="mt-6 font-display text-4xl text-ink md:text-5xl">Dankjewel, {data.name.split(" ")[0] || "vriend"}!</h2>
+                    <h2 className="mt-6 font-display text-4xl text-ink md:text-5xl">
+                      Dankjewel{data.name.trim() ? `, ${data.name.trim().split(" ")[0]}` : ""}!
+                    </h2>
                     <p className="mt-4 text-ink-soft">
-                      Wij hebben je aanvraag ontvangen en sturen je binnen 24 uur een persoonlijke prijsindicatie.
+                      Wij hebben je aanvraag ontvangen en sturen je binnen 24 uur een persoonlijke
+                      prijsindicatie.
                     </p>
                   </motion.div>
                 ) : (
@@ -204,8 +316,12 @@ function Offerte() {
                   >
                     {step === 0 && (
                       <div>
-                        <h3 className="font-display text-3xl text-ink md:text-4xl">Wat voor project?</h3>
-                        <p className="mt-2 text-ink-soft">Kies wat het beste past — wij adviseren je graag verder.</p>
+                        <h3 className="font-display text-3xl text-ink md:text-4xl">
+                          Wat voor project?
+                        </h3>
+                        <p className="mt-2 text-ink-soft">
+                          Kies wat het beste past — wij adviseren je graag verder.
+                        </p>
                         <div className="mt-6 grid gap-3 sm:grid-cols-2">
                           {PROJECT_TYPES.map((t) => (
                             <button
@@ -222,16 +338,33 @@ function Offerte() {
                             </button>
                           ))}
                         </div>
+                        {!data.type && (
+                          <p className="mt-4 text-ink-soft">
+                            Kies een soort project om verder te gaan. Twijfel je? Kies "Iets
+                            anders".
+                          </p>
+                        )}
                       </div>
                     )}
 
                     {step === 1 && (
                       <div>
-                        <h3 className="font-display text-3xl text-ink md:text-4xl">Welke functies wil je?</h3>
-                        <p className="mt-2 text-ink-soft">Optioneel — selecteer wat interessant is. Meerdere mogen, wij denken graag mee.</p>
+                        <h3 className="font-display text-3xl text-ink md:text-4xl">
+                          Welke functies wil je?
+                        </h3>
+                        <p className="mt-2 text-ink-soft">
+                          Optioneel. Tik aan wat je interessant lijkt, meerdere mag. Weet je het
+                          niet? Sla deze stap gewoon over, we denken graag mee.
+                        </p>
                         <div className="mt-6 flex flex-wrap gap-2">
                           {FEATURES.map((f) => (
-                            <Chip key={f} active={data.features.includes(f)} onClick={() => toggleFeature(f)}>{f}</Chip>
+                            <Chip
+                              key={f}
+                              active={data.features.includes(f)}
+                              onClick={() => toggleFeature(f)}
+                            >
+                              {FUNCTIE_LABEL[f] ?? f}
+                            </Chip>
                           ))}
                         </div>
                       </div>
@@ -239,10 +372,12 @@ function Offerte() {
 
                     {step === 2 && (
                       <div>
-                        <h3 className="font-display text-3xl text-ink md:text-4xl">Vertel ons over je bedrijf</h3>
+                        <h3 className="font-display text-3xl text-ink md:text-4xl">
+                          Vertel ons over je bedrijf
+                        </h3>
                         <p className="mt-2 text-ink-soft">
-                          Optioneel. Doelgroep, stijl, kleuren, een bestaand logo — deel gerust wat je
-                          al weet. De rest bespreken we gewoon in het gesprek.
+                          Optioneel. Doelgroep, stijl, kleuren, een bestaand logo — deel gerust wat
+                          je al weet. De rest bespreken we gewoon in het gesprek.
                         </p>
                         <textarea
                           value={data.message}
@@ -256,14 +391,60 @@ function Offerte() {
 
                     {step === 3 && (
                       <div className="space-y-6">
-                        <h3 className="font-display text-3xl text-ink md:text-4xl">Waar bereiken wij je?</h3>
-                        <div className="grid gap-4 md:grid-cols-2">
-                          <Field label="Naam *" value={data.name} onChange={(v) => setData({ ...data, name: v })} />
-                          <Field label="E-mail *" type="email" value={data.email} onChange={(v) => setData({ ...data, email: v })} error={emailError} />
-                          <div className="md:col-span-2">
-                            <Field label="Bedrijf (optioneel)" value={data.company} onChange={(v) => setData({ ...data, company: v })} />
-                          </div>
+                        <h3 className="font-display text-3xl text-ink md:text-4xl">
+                          Waar bereiken wij je?
+                        </h3>
+                        <div className="rounded-2xl border border-ink/10 bg-surface/40 p-4 text-[15px] text-ink-soft">
+                          <span className="font-semibold text-ink">Dit sturen we mee: </span>
+                          {data.type || "geen soort project gekozen"}
+                          {data.features.length > 0 &&
+                            ` · ${data.features.map((f) => FUNCTIE_LABEL[f] ?? f).join(", ")}`}
                         </div>
+                        <div className="grid gap-4 md:grid-cols-2">
+                          <Field
+                            label="Naam *"
+                            value={data.name}
+                            onChange={(v) => setData({ ...data, name: v })}
+                          />
+                          <Field
+                            label="E-mail *"
+                            type="email"
+                            value={data.email}
+                            onChange={(v) => setData({ ...data, email: v })}
+                            error={emailError}
+                          />
+                          <Field
+                            label="Telefoon (optioneel)"
+                            type="tel"
+                            value={data.phone}
+                            onChange={(v) => setData({ ...data, phone: v })}
+                          />
+                          <Field
+                            label="Bedrijf (optioneel)"
+                            value={data.company}
+                            onChange={(v) => setData({ ...data, company: v })}
+                          />
+                        </div>
+                        {!canNext && (
+                          <p className="text-ink-soft">
+                            Vul je naam en een geldig e-mailadres in om je aanvraag te versturen.
+                          </p>
+                        )}
+                        {verzendFout && (
+                          <div
+                            role="alert"
+                            className="rounded-2xl border border-red-300 bg-red-50 p-4 text-[15px] text-red-800"
+                          >
+                            Versturen is niet gelukt. Probeer het nog eens, of bel of app ons op +31
+                            6 11 27 76 32.
+                          </div>
+                        )}
+                        <p className="text-[14px] text-ink-soft">
+                          We gebruiken je gegevens alleen om je te antwoorden.{" "}
+                          <Link to="/privacybeleid" className="underline underline-offset-2">
+                            Privacybeleid
+                          </Link>
+                        </p>
                       </div>
                     )}
                   </motion.div>
@@ -285,14 +466,21 @@ function Offerte() {
               />
             </div>
           )}
-
         </div>
       </section>
     </article>
   );
 }
 
-function Chip({ children, active, onClick }: { children: ReactNode; active: boolean; onClick: () => void }) {
+function Chip({
+  children,
+  active,
+  onClick,
+}: {
+  children: ReactNode;
+  active: boolean;
+  onClick: () => void;
+}) {
   return (
     <motion.button
       type="button"
@@ -311,7 +499,19 @@ function Chip({ children, active, onClick }: { children: ReactNode; active: bool
   );
 }
 
-function Field({ label, value, onChange, type = "text", error }: { label: string; value: string; onChange: (v: string) => void; type?: string; error?: string }) {
+function Field({
+  label,
+  value,
+  onChange,
+  type = "text",
+  error,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  type?: string;
+  error?: string;
+}) {
   return (
     <label className="block">
       <span className="text-xs uppercase tracking-[0.2em] text-ink-soft">{label}</span>

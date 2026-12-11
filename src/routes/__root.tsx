@@ -7,7 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useMemo, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -26,9 +26,7 @@ function NotFoundComponent() {
       <div className="max-w-md text-center">
         <div className="font-display text-[12rem] leading-none text-accent">404</div>
         <h2 className="mt-4 font-display text-3xl text-ink">Pagina niet gevonden</h2>
-        <p className="mt-3 text-ink-soft">
-          De pagina die je zoekt bestaat niet of is verplaatst.
-        </p>
+        <p className="mt-3 text-ink-soft">De pagina die je zoekt bestaat niet of is verplaatst.</p>
         <div className="mt-8">
           <Link
             to="/"
@@ -42,7 +40,11 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error: rawError, reset }: { error: unknown; reset: () => void }) {
+  const error = useMemo(
+    () => (rawError instanceof Error ? rawError : new Error(String(rawError))),
+    [rawError],
+  );
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -64,10 +66,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           >
             Probeer opnieuw
           </button>
-          <a
-            href="/"
-            className="rounded-full border border-ink/20 px-5 py-2.5 text-sm text-ink"
-          >
+          <a href="/" className="rounded-full border border-ink/20 px-5 py-2.5 text-sm text-ink">
             Home
           </a>
         </div>
@@ -88,24 +87,30 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Novela Webdesign bouwt snelle websites, webshops en merken voor ondernemers. Vaste prijzen, SEO inbegrepen, in 1 week live.",
+          "Novela Webdesign bouwt snelle websites, webshops en merken voor ondernemers. Vaste prijzen, SEO inbegrepen, binnen een week live.",
       },
       { property: "og:title", content: "Novela Webdesign — Digitaal design & development studio" },
       {
         property: "og:description",
         content:
-          "Snelle websites en webshops met SEO inbegrepen. Vaste prijzen, persoonlijk contact, in 1 week live.",
+          "Snelle websites en webshops met SEO inbegrepen. Vaste prijzen, persoonlijk contact, binnen een week live.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "nl_NL" },
+      { property: "og:site_name", content: "Novela Webdesign" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Novela Webdesign — Digitaal design & development studio" },
       { property: "og:image", content: "https://www.novelawebdesign.nl/og-image.png" },
+      {
+        name: "twitter:description",
+        content:
+          "Snelle websites en webshops met SEO inbegrepen. Vaste prijzen, persoonlijk contact, binnen een week live.",
+      },
       { name: "twitter:image", content: "https://www.novelawebdesign.nl/og-image.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "canonical", href: "https://www.novelawebdesign.nl/" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -119,27 +124,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
-          "name": "Novela Webdesign",
-          "description": "Novela Webdesign bouwt snelle websites, webshops en merken voor ondernemers. Vaste prijzen, SEO inbegrepen, in 1 week live.",
-          "url": "https://www.novelawebdesign.nl",
-          "telephone": "+31611277632",
-          "email": "info@novelawebdesign.nl",
-          "address": {
+          name: "Novela Webdesign",
+          description:
+            "Novela Webdesign bouwt snelle websites, webshops en merken voor ondernemers. Vaste prijzen, SEO inbegrepen, binnen een week live.",
+          url: "https://www.novelawebdesign.nl",
+          telephone: "+31611277632",
+          email: "info@novelawebdesign.nl",
+          address: {
             "@type": "PostalAddress",
-            "addressLocality": "Den Haag",
-            "addressCountry": "NL"
+            streetAddress: "Ansemhoek 5",
+            postalCode: "5708 LZ",
+            addressLocality: "Helmond",
+            addressCountry: "NL",
           },
-          "areaServed": "NL",
-          "priceRange": "€€",
-          "openingHours": "Mo-Su 09:00-20:00",
-          "sameAs": []
+          areaServed: "NL",
+          priceRange: "€€",
+          openingHours: "Mo-Su 09:00-20:00",
+          sameAs: [],
         }),
-      },
-      {
-        // gtag.js wordt pas geladen na toestemming (sv_cookie_consent === 'all'):
-        // direct bij paginalaad als er al toestemming is, of via
-        // window.svLoadAnalytics() vanuit de CookieBanner na "Accepteren".
-        children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.svLoadAnalytics=function(){if(window.svAnalyticsLoaded)return;window.svAnalyticsLoaded=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-7B61B4GNTB';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-7B61B4GNTB');};if(localStorage.getItem('sv_cookie_consent')==='all'){window.svLoadAnalytics();}`,
       },
     ],
   }),
@@ -175,8 +177,14 @@ function RootComponent() {
       <ScrollProgress />
       <Cursor />
       <SafeAreaFill />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[1000] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-background"
+      >
+        Naar de inhoud
+      </a>
       <Header />
-      <main className="relative">
+      <main id="main" tabIndex={-1} className="relative outline-none">
         <Outlet />
       </main>
       <Footer />

@@ -9,55 +9,22 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SeoRouteImport } from './routes/seo'
-import { Route as ReferralVoorwaardenRouteImport } from './routes/referral-voorwaarden'
-import { Route as PrivacybeleidRouteImport } from './routes/privacybeleid'
-import { Route as PortfolioRouteImport } from './routes/portfolio'
-import { Route as PakkettenRouteImport } from './routes/pakketten'
-import { Route as OfferteRouteImport } from './routes/offerte'
-import { Route as MogelijkhedenRouteImport } from './routes/mogelijkheden'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as AlgemeneVoorwaardenRouteImport } from './routes/algemene-voorwaarden'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AlgemeneVoorwaardenRouteImport } from './routes/algemene-voorwaarden'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as MogelijkhedenRouteImport } from './routes/mogelijkheden'
+import { Route as MogelijkhedenV2RouteImport } from './routes/mogelijkheden-v2'
+import { Route as OfferteRouteImport } from './routes/offerte'
+import { Route as PakkettenRouteImport } from './routes/pakketten'
+import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as PrivacybeleidRouteImport } from './routes/privacybeleid'
+import { Route as ReferralVoorwaardenRouteImport } from './routes/referral-voorwaarden'
+import { Route as SeoRouteImport } from './routes/seo'
+import { Route as WowLevelRouteImport } from './routes/wow.$level'
 
-const SeoRoute = SeoRouteImport.update({
-  id: '/seo',
-  path: '/seo',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReferralVoorwaardenRoute = ReferralVoorwaardenRouteImport.update({
-  id: '/referral-voorwaarden',
-  path: '/referral-voorwaarden',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacybeleidRoute = PrivacybeleidRouteImport.update({
-  id: '/privacybeleid',
-  path: '/privacybeleid',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PortfolioRoute = PortfolioRouteImport.update({
-  id: '/portfolio',
-  path: '/portfolio',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PakkettenRoute = PakkettenRouteImport.update({
-  id: '/pakketten',
-  path: '/pakketten',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OfferteRoute = OfferteRouteImport.update({
-  id: '/offerte',
-  path: '/offerte',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MogelijkhedenRoute = MogelijkhedenRouteImport.update({
-  id: '/mogelijkheden',
-  path: '/mogelijkheden',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AlgemeneVoorwaardenRoute = AlgemeneVoorwaardenRouteImport.update({
@@ -65,9 +32,54 @@ const AlgemeneVoorwaardenRoute = AlgemeneVoorwaardenRouteImport.update({
   path: '/algemene-voorwaarden',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MogelijkhedenRoute = MogelijkhedenRouteImport.update({
+  id: '/mogelijkheden',
+  path: '/mogelijkheden',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MogelijkhedenV2Route = MogelijkhedenV2RouteImport.update({
+  id: '/mogelijkheden-v2',
+  path: '/mogelijkheden-v2',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfferteRoute = OfferteRouteImport.update({
+  id: '/offerte',
+  path: '/offerte',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PakkettenRoute = PakkettenRouteImport.update({
+  id: '/pakketten',
+  path: '/pakketten',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioRoute = PortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacybeleidRoute = PrivacybeleidRouteImport.update({
+  id: '/privacybeleid',
+  path: '/privacybeleid',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReferralVoorwaardenRoute = ReferralVoorwaardenRouteImport.update({
+  id: '/referral-voorwaarden',
+  path: '/referral-voorwaarden',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeoRoute = SeoRouteImport.update({
+  id: '/seo',
+  path: '/seo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WowLevelRoute = WowLevelRouteImport.update({
+  id: '/wow/$level',
+  path: '/wow/$level',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -76,24 +88,28 @@ export interface FileRoutesByFullPath {
   '/algemene-voorwaarden': typeof AlgemeneVoorwaardenRoute
   '/contact': typeof ContactRoute
   '/mogelijkheden': typeof MogelijkhedenRoute
+  '/mogelijkheden-v2': typeof MogelijkhedenV2Route
   '/offerte': typeof OfferteRoute
   '/pakketten': typeof PakkettenRoute
   '/portfolio': typeof PortfolioRoute
   '/privacybeleid': typeof PrivacybeleidRoute
   '/referral-voorwaarden': typeof ReferralVoorwaardenRoute
   '/seo': typeof SeoRoute
+  '/wow/$level': typeof WowLevelRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/algemene-voorwaarden': typeof AlgemeneVoorwaardenRoute
   '/contact': typeof ContactRoute
   '/mogelijkheden': typeof MogelijkhedenRoute
+  '/mogelijkheden-v2': typeof MogelijkhedenV2Route
   '/offerte': typeof OfferteRoute
   '/pakketten': typeof PakkettenRoute
   '/portfolio': typeof PortfolioRoute
   '/privacybeleid': typeof PrivacybeleidRoute
   '/referral-voorwaarden': typeof ReferralVoorwaardenRoute
   '/seo': typeof SeoRoute
+  '/wow/$level': typeof WowLevelRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -101,12 +117,14 @@ export interface FileRoutesById {
   '/algemene-voorwaarden': typeof AlgemeneVoorwaardenRoute
   '/contact': typeof ContactRoute
   '/mogelijkheden': typeof MogelijkhedenRoute
+  '/mogelijkheden-v2': typeof MogelijkhedenV2Route
   '/offerte': typeof OfferteRoute
   '/pakketten': typeof PakkettenRoute
   '/portfolio': typeof PortfolioRoute
   '/privacybeleid': typeof PrivacybeleidRoute
   '/referral-voorwaarden': typeof ReferralVoorwaardenRoute
   '/seo': typeof SeoRoute
+  '/wow/$level': typeof WowLevelRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -115,36 +133,42 @@ export interface FileRouteTypes {
     | '/algemene-voorwaarden'
     | '/contact'
     | '/mogelijkheden'
+    | '/mogelijkheden-v2'
     | '/offerte'
     | '/pakketten'
     | '/portfolio'
     | '/privacybeleid'
     | '/referral-voorwaarden'
     | '/seo'
+    | '/wow/$level'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/algemene-voorwaarden'
     | '/contact'
     | '/mogelijkheden'
+    | '/mogelijkheden-v2'
     | '/offerte'
     | '/pakketten'
     | '/portfolio'
     | '/privacybeleid'
     | '/referral-voorwaarden'
     | '/seo'
+    | '/wow/$level'
   id:
     | '__root__'
     | '/'
     | '/algemene-voorwaarden'
     | '/contact'
     | '/mogelijkheden'
+    | '/mogelijkheden-v2'
     | '/offerte'
     | '/pakketten'
     | '/portfolio'
     | '/privacybeleid'
     | '/referral-voorwaarden'
     | '/seo'
+    | '/wow/$level'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -152,70 +176,23 @@ export interface RootRouteChildren {
   AlgemeneVoorwaardenRoute: typeof AlgemeneVoorwaardenRoute
   ContactRoute: typeof ContactRoute
   MogelijkhedenRoute: typeof MogelijkhedenRoute
+  MogelijkhedenV2Route: typeof MogelijkhedenV2Route
   OfferteRoute: typeof OfferteRoute
   PakkettenRoute: typeof PakkettenRoute
   PortfolioRoute: typeof PortfolioRoute
   PrivacybeleidRoute: typeof PrivacybeleidRoute
   ReferralVoorwaardenRoute: typeof ReferralVoorwaardenRoute
   SeoRoute: typeof SeoRoute
+  WowLevelRoute: typeof WowLevelRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/seo': {
-      id: '/seo'
-      path: '/seo'
-      fullPath: '/seo'
-      preLoaderRoute: typeof SeoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/referral-voorwaarden': {
-      id: '/referral-voorwaarden'
-      path: '/referral-voorwaarden'
-      fullPath: '/referral-voorwaarden'
-      preLoaderRoute: typeof ReferralVoorwaardenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacybeleid': {
-      id: '/privacybeleid'
-      path: '/privacybeleid'
-      fullPath: '/privacybeleid'
-      preLoaderRoute: typeof PrivacybeleidRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/portfolio': {
-      id: '/portfolio'
-      path: '/portfolio'
-      fullPath: '/portfolio'
-      preLoaderRoute: typeof PortfolioRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pakketten': {
-      id: '/pakketten'
-      path: '/pakketten'
-      fullPath: '/pakketten'
-      preLoaderRoute: typeof PakkettenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/offerte': {
-      id: '/offerte'
-      path: '/offerte'
-      fullPath: '/offerte'
-      preLoaderRoute: typeof OfferteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mogelijkheden': {
-      id: '/mogelijkheden'
-      path: '/mogelijkheden'
-      fullPath: '/mogelijkheden'
-      preLoaderRoute: typeof MogelijkhedenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/algemene-voorwaarden': {
@@ -225,11 +202,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AlgemeneVoorwaardenRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mogelijkheden': {
+      id: '/mogelijkheden'
+      path: '/mogelijkheden'
+      fullPath: '/mogelijkheden'
+      preLoaderRoute: typeof MogelijkhedenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mogelijkheden-v2': {
+      id: '/mogelijkheden-v2'
+      path: '/mogelijkheden-v2'
+      fullPath: '/mogelijkheden-v2'
+      preLoaderRoute: typeof MogelijkhedenV2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offerte': {
+      id: '/offerte'
+      path: '/offerte'
+      fullPath: '/offerte'
+      preLoaderRoute: typeof OfferteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pakketten': {
+      id: '/pakketten'
+      path: '/pakketten'
+      fullPath: '/pakketten'
+      preLoaderRoute: typeof PakkettenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio': {
+      id: '/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacybeleid': {
+      id: '/privacybeleid'
+      path: '/privacybeleid'
+      fullPath: '/privacybeleid'
+      preLoaderRoute: typeof PrivacybeleidRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/referral-voorwaarden': {
+      id: '/referral-voorwaarden'
+      path: '/referral-voorwaarden'
+      fullPath: '/referral-voorwaarden'
+      preLoaderRoute: typeof ReferralVoorwaardenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seo': {
+      id: '/seo'
+      path: '/seo'
+      fullPath: '/seo'
+      preLoaderRoute: typeof SeoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wow/$level': {
+      id: '/wow/$level'
+      path: '/wow/$level'
+      fullPath: '/wow/$level'
+      preLoaderRoute: typeof WowLevelRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -240,12 +280,14 @@ const rootRouteChildren: RootRouteChildren = {
   AlgemeneVoorwaardenRoute: AlgemeneVoorwaardenRoute,
   ContactRoute: ContactRoute,
   MogelijkhedenRoute: MogelijkhedenRoute,
+  MogelijkhedenV2Route: MogelijkhedenV2Route,
   OfferteRoute: OfferteRoute,
   PakkettenRoute: PakkettenRoute,
   PortfolioRoute: PortfolioRoute,
   PrivacybeleidRoute: PrivacybeleidRoute,
   ReferralVoorwaardenRoute: ReferralVoorwaardenRoute,
   SeoRoute: SeoRoute,
+  WowLevelRoute: WowLevelRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
