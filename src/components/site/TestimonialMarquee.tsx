@@ -11,7 +11,7 @@ function Card({ t }: { t: (typeof TESTIMONIALS)[number] }) {
           {t.name.charAt(0)}
         </div>
         <div>
-          <div className="text-sm font-medium text-ink">{t.name}</div>
+          <div className="text-sm font-semibold text-ink">{t.name}</div>
           <div className="text-xs text-ink-soft">{t.role}</div>
         </div>
       </div>

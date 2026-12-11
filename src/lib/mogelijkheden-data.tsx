@@ -212,7 +212,7 @@ export const MOGELIJKHEDEN: Mog[] = [
     icon: I.receipt,
     cat: "Verkoop & betalen",
     title: "Factuurmodule",
-    desc: "Automatisch facturen aanmaken en versturen na een betaling of afspraak. Inclusief BTW-vermelding en PDF-download.",
+    desc: "Automatisch facturen aanmaken en versturen na een betaling of afspraak. Inclusief btw-vermelding en PDF-download.",
     ex: "Een fotograaf ontvangt betaling en de klant krijgt direct een nette factuur in zijn inbox.",
   },
   {
@@ -269,7 +269,7 @@ export const MOGELIJKHEDEN: Mog[] = [
     cat: "Beheer & content",
     title: "Klantportaal",
     desc: "Een afgeschermde omgeving per klant voor documenten, facturen of voortgang. Professioneel en efficiënt.",
-    ex: "Een boekhouder geeft elke klant een eigen portaal voor jaarstukken en BTW-aangiftes.",
+    ex: "Een boekhouder geeft elke klant een eigen portaal voor jaarstukken en btw-aangiftes.",
   },
   {
     icon: I.login,

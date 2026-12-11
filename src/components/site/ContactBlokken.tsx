@@ -39,7 +39,7 @@ export function OpenStatus() {
           className={`relative inline-flex h-2.5 w-2.5 rounded-full ${open ? "bg-emerald-500" : "bg-ink/30"}`}
         />
       </span>
-      <span className="text-[15px] text-ink">
+      <span className="text-sm text-ink">
         {open ? (
           <>
             <strong>Nu bereikbaar.</strong> Bel of app gerust, {CONTACT.hours}.
@@ -72,7 +72,7 @@ export function KopieerKnop({ tekst, label }: { tekst: string; label: string }) 
         }
       }}
       aria-label={`Kopieer ${label}`}
-      className="min-h-11 rounded-full border border-ink/15 px-4 text-[14px] text-ink-soft transition-colors hover:border-ink/40 hover:text-ink"
+      className="min-h-11 rounded-full border border-ink/15 px-4 text-sm text-ink-soft transition-colors hover:border-ink/40 hover:text-ink"
     >
       {klaar ? "Gekopieerd ✓" : "Kopieer"}
     </button>
@@ -198,7 +198,7 @@ export function ContactFormulier() {
                   className={`${veld} ${fouten.naam ? "border-red-500" : "border-ink/15"}`}
                 />
                 {fouten.naam && (
-                  <div id="cf-naam-fout" role="alert" className="mt-1.5 text-[14px] text-red-600">
+                  <div id="cf-naam-fout" role="alert" className="mt-1.5 text-sm text-red-600">
                     {fouten.naam}
                   </div>
                 )}
@@ -217,7 +217,7 @@ export function ContactFormulier() {
                   className={`${veld} ${fouten.bereik ? "border-red-500" : "border-ink/15"}`}
                 />
                 {fouten.bereik && (
-                  <div id="cf-bereik-fout" role="alert" className="mt-1.5 text-[14px] text-red-600">
+                  <div id="cf-bereik-fout" role="alert" className="mt-1.5 text-sm text-red-600">
                     {fouten.bereik}
                   </div>
                 )}
@@ -240,7 +240,7 @@ export function ContactFormulier() {
                 className={`${veld} resize-y ${fouten.bericht ? "border-red-500" : "border-ink/15"}`}
               />
               {fouten.bericht && (
-                <div id="cf-bericht-fout" role="alert" className="mt-1.5 text-[14px] text-red-600">
+                <div id="cf-bericht-fout" role="alert" className="mt-1.5 text-sm text-red-600">
                   {fouten.bericht}
                 </div>
               )}
@@ -260,7 +260,7 @@ export function ContactFormulier() {
             {mislukt && (
               <div
                 role="alert"
-                className="mt-5 rounded-2xl border border-red-300 bg-red-50 p-4 text-[15px] text-red-800"
+                className="mt-5 rounded-2xl border border-red-300 bg-red-50 p-4 text-sm text-red-800"
               >
                 Versturen is niet gelukt. Probeer het nog eens, of bel of app ons op {CONTACT.phone}
                 .
@@ -275,7 +275,7 @@ export function ContactFormulier() {
               >
                 {bezig ? "Bezig met versturen…" : "Verstuur bericht →"}
               </button>
-              <span className="text-[14px] text-ink-soft">
+              <span className="text-sm text-ink-soft">
                 We gebruiken je gegevens alleen om je te antwoorden.{" "}
                 <Link to="/privacybeleid" className="underline underline-offset-2">
                   Privacybeleid

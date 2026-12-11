@@ -116,7 +116,7 @@ const SHOPIFY_VOORDELEN = [
   { titel: "Hosting via Shopify", tekst: "Techniek en updates zijn geregeld, zonder omkijken." },
   {
     titel: "Ruimte om uit te breiden",
-    tekst: "Apps voor reviews, mail en verzending als je wil groeien.",
+    tekst: "Apps voor reviews, mail en verzending als je wilt groeien.",
   },
 ];
 
@@ -388,7 +388,7 @@ function Pakketten() {
                 Aanvullende werkzaamheden
               </h3>
               <div className="font-display text-3xl text-ink">
-                €85<span className="text-base text-ink-soft"> /uur, excl. btw</span>
+                €85<span className="text-base text-ink-soft">/uur, excl. btw</span>
               </div>
             </div>
             <p className="mt-4 text-ink-soft">
@@ -568,7 +568,7 @@ function BeheerSectie({
     <section className="bg-surface px-6 py-20 lg:px-12">
       <div className="mx-auto max-w-[1600px]">
         <SectionLabel>{label}</SectionLabel>
-        <h2 className="mt-6 font-display text-4xl text-ink md:text-6xl">{titel}</h2>
+        <h2 className="mt-6 font-display text-4xl md:text-6xl xl:text-7xl text-ink">{titel}</h2>
         <p className="mt-4 max-w-2xl text-ink-soft">
           Hosting, SSL en back-ups zitten in elk abonnement.
         </p>
@@ -703,8 +703,8 @@ function PakketCard({
   return (
     <div className="relative h-full">
       {pakket.populair && (
-        <span className="absolute -top-3 left-7 z-10 rounded-full bg-ink px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-background">
-          Populairste keuze
+        <span className="absolute -top-3 left-7 z-10 rounded-full bg-ink px-3 py-1 font-semibold micro text-background">
+          Aanbevolen
         </span>
       )}
       <button
@@ -858,9 +858,7 @@ function PrijsBalk({
           <div className="flex flex-wrap items-center gap-6">
             {eenmalig && (
               <div>
-                <div className="text-[0.65rem] uppercase tracking-[0.16em] text-ink-soft">
-                  Eenmalig
-                </div>
+                <div className="micro text-ink-soft">Eenmalig</div>
                 <div className="font-display text-xl tabular-nums text-ink">
                   <AnimatedPrice pakket={eenmalig} />
                 </div>
@@ -868,7 +866,7 @@ function PrijsBalk({
             )}
             {maandelijks && (
               <div>
-                <div className="text-[0.65rem] uppercase tracking-[0.16em] text-ink-soft">
+                <div className="micro text-ink-soft">
                   {jaarlijks ? "Per maand, jaarlijks betaald" : "Per maand"}
                 </div>
                 <div className="font-display text-xl tabular-nums text-ink">
@@ -882,7 +880,7 @@ function PrijsBalk({
             <button
               type="button"
               onClick={onToggleDetails}
-              className="flex items-center gap-1.5 text-sm font-medium text-ink-soft transition-colors hover:text-ink"
+              className="flex items-center gap-1.5 text-sm font-semibold text-ink-soft transition-colors hover:text-ink"
             >
               Overzicht
               <span
@@ -922,10 +920,10 @@ function PrijsRegel({
     <div className="flex items-center justify-between gap-4 text-sm">
       <div>
         <span className="text-ink-soft">{label}: </span>
-        <span className="font-medium text-ink">{pakket.naam}</span>
+        <span className="font-semibold text-ink">{pakket.naam}</span>
       </div>
       <div className="flex items-center gap-4">
-        <span className="font-medium tabular-nums text-ink">
+        <span className="font-semibold tabular-nums text-ink">
           <AnimatedPrice pakket={pakket} />
         </span>
         <button

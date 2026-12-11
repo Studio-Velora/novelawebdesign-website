@@ -23,7 +23,15 @@ function Browser({ url, children }: { url: string; children: ReactNode }) {
   );
 }
 
-export function CountUp({ to, prefix = "" }: { to: number; prefix?: string }) {
+export function CountUp({
+  to,
+  prefix = "",
+  suffix = "",
+}: {
+  to: number;
+  prefix?: string;
+  suffix?: string;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
   const reduce = useReducedMotion();
@@ -41,6 +49,7 @@ export function CountUp({ to, prefix = "" }: { to: number; prefix?: string }) {
     <span ref={ref} className="tabular-nums">
       {prefix}
       {Math.round(n)}
+      {suffix}
     </span>
   );
 }
@@ -86,7 +95,7 @@ export function VoorYalcin() {
   return (
     <div className="absolute inset-0 bg-white px-[6cqw] py-[6cqw] text-black/75">
       <div className="rounded-full border border-black/15 px-[3cqw] py-[1.8cqw] text-[2.6cqw] shadow-sm">
-        🔍 yalcin interieur den haag
+        🔍 tapijt en vloeren den haag
       </div>
       {[70, 55, 62].map((w) => (
         <div key={w} className="mt-[5cqw] space-y-[1.4cqw] opacity-40">
@@ -188,10 +197,10 @@ export function JouwBedrijf() {
     <section className="bg-ink px-6 py-24 text-background md:py-36 lg:px-12">
       <div className="mx-auto grid max-w-[1600px] items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
-          <div className="text-sm uppercase tracking-[0.24em] text-background/60">
+          <div className="text-sm uppercase tracking-[0.2em] text-background/60">
             Jouw project hierna?
           </div>
-          <h2 className="mt-5 font-display text-5xl leading-[1.02] md:text-7xl">
+          <h2 className="mt-5 font-display text-4xl md:text-6xl xl:text-7xl leading-[1.02]">
             Zie jezelf <span className="italic text-accent">alvast online.</span>
           </h2>
           <label htmlFor="bedrijfsnaam" className="mt-10 block text-base text-background/70">

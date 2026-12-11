@@ -115,13 +115,13 @@ function Contact() {
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-white [&_svg]:h-6 [&_svg]:w-6">
                   {w.icon}
                 </span>
-                <div className="mt-5 text-[13px] uppercase tracking-[0.2em] text-ink-soft">
+                <div className="mt-5 text-sm uppercase tracking-[0.2em] text-ink-soft">
                   {w.label}
                 </div>
                 <div className="mt-2 font-display text-2xl leading-tight text-ink [overflow-wrap:anywhere] xl:text-3xl">
                   {w.waarde.replace("@", "@​")}
                 </div>
-                <p className="mt-3 flex-1 text-[15px] text-ink-soft">{w.uitleg}</p>
+                <p className="mt-3 flex-1 text-sm text-ink-soft">{w.uitleg}</p>
                 <div className="mt-6 flex flex-wrap items-center gap-2">
                   <a
                     href={w.href}
@@ -142,14 +142,14 @@ function Contact() {
         <div className="mx-auto grid max-w-[1600px] gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
             <SectionLabel>Bericht achterlaten</SectionLabel>
-            <h2 className="mt-6 font-display text-4xl leading-[1.05] text-ink md:text-6xl">
+            <h2 className="mt-6 font-display text-4xl md:text-6xl xl:text-7xl leading-[1.05] text-ink">
               Liever <span className="italic text-accent">schrijven?</span>
             </h2>
             <p className="mt-5 max-w-md text-ink-soft">
               Laat je gegevens achter en we nemen contact met je op. Je kunt ook vragen om
               teruggebeld te worden.
             </p>
-            <div className="mt-8 space-y-1 text-[15px] text-ink-soft">
+            <div className="mt-8 space-y-1 text-sm text-ink-soft">
               <div className="font-semibold text-ink">Novela Webdesign</div>
               <div>Ansemhoek 5, 5708 LZ Helmond</div>
               <div>KvK 93792816</div>
@@ -164,7 +164,7 @@ function Contact() {
         <div className="mx-auto max-w-[1600px]">
           <Reveal>
             <div className="rounded-[2.5rem] bg-ink px-8 py-16 text-center text-background md:px-16 md:py-24">
-              <h2 className="font-display text-4xl leading-[1.05] md:text-6xl">
+              <h2 className="font-display text-4xl md:text-6xl xl:text-7xl leading-[1.05]">
                 Weet je al wat je wilt?{" "}
                 <span className="italic text-accent">Vraag direct een offerte aan.</span>
               </h2>

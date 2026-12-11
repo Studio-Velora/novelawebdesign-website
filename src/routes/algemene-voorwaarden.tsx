@@ -23,7 +23,7 @@ function AlgemeneVoorwaarden() {
         <Reveal>
           <h1 className="font-display text-5xl text-ink md:text-6xl">Algemene Voorwaarden</h1>
           <p className="mt-4 text-sm text-ink-faint">
-            Laatst bijgewerkt: november 2026 · Novela Webdesign, Helmond
+            Laatst bijgewerkt: december 2026 · Novela Webdesign, Helmond
           </p>
         </Reveal>
 
@@ -61,7 +61,7 @@ function AlgemeneVoorwaarden() {
             <h2 className="font-display text-2xl text-ink mb-3">3. Offertes</h2>
             <p>
               Offertes zijn vrijblijvend en 30 dagen geldig, tenzij anders vermeld. Prijzen zijn in
-              euro's en exclusief BTW, tenzij anders aangegeven.
+              euro's en exclusief btw, tenzij anders aangegeven.
             </p>
           </Reveal>
 
