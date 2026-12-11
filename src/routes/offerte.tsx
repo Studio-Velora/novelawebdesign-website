@@ -5,6 +5,7 @@ import { Reveal, RevealWords } from "@/components/site/Reveal";
 import { SectionLabel } from "@/components/site/Section";
 import { Magnetic } from "@/components/site/Magnetic";
 import { ProgressIndicator } from "@/components/ui/progress-indicator";
+import { WEB3FORMS_KEY } from "@/lib/web3forms";
 
 export const Route = createFileRoute("/offerte")({
   validateSearch: (
@@ -88,10 +89,6 @@ const WENSEN_NAAR_FUNCTIE: Record<string, string> = {
   Analytics: "Analytics",
   "CMS — zelf aanpassen": "CMS / zelf aanpassen",
 };
-
-// ⚠️ PLAK HIER JE GRATIS WEB3FORMS ACCESS KEY (via https://web3forms.com — e-mail: shakir.studiovelora@gmail.com)
-// Zolang dit niet is ingevuld, werkt het formulier wel maar wordt er geen mail verstuurd.
-const WEB3FORMS_KEY = "d225a492-154d-4a96-8be2-eaa01d552447";
 
 function Offerte() {
   const search = Route.useSearch();
