@@ -34,7 +34,7 @@ type Study = {
   initials: string;
   name: string;
   sector: string;
-  kpis: { to: number; prefix?: string; label: string }[];
+  kpis: { to: number; prefix?: string; suffix?: string; label: string }[];
   url: string;
   voor: React.ReactNode;
   na: React.ReactNode;
@@ -46,21 +46,21 @@ type Study = {
 const STUDIES: Study[] = [
   {
     initials: "YI",
-    name: "Yalcin Interieur",
+    name: "Yalcin Tapijt & Woninginrichting",
     sector: "Vloeren, gordijnen & tapijt · Den Haag",
     kpis: [
       { to: 9, label: "Dagen live" },
       { to: 3, prefix: "+", label: "Leads per week" },
       { to: 750, prefix: "€", label: "Investering" },
     ],
-    url: "Yalcin Interieur",
+    url: "Yalcin Tapijt & Woninginrichting",
     voor: <VoorYalcin />,
     na: <Schermafdruk src={yalcinShot} alt="De nieuwe website van Yalcin" />,
     uitdaging:
       "Yalcin werkte puur via mond-tot-mondreclame. Geen website, geen online portfolio — en hij verloor opdrachten aan concurrenten die professioneler oogden op Google.",
     oplossing:
-      "Een minimalistische portfolio-website met grote projectfoto's, een scroll-galerij en duidelijke contactmogelijkheden. SEO-geoptimaliseerd op “interieurstylist Den Haag”.",
-    tech: ["HTML5/CSS3", "Vanilla JS", "GSAP", "Lightbox", "Schema.org", "Netlify"],
+      "Een website met webshop, projectpagina's, een offerteformulier en een eigen beheerpagina, met grote foto's en duidelijke contactmogelijkheden.",
+    tech: ["HTML5/CSS3", "JavaScript", "Webshop", "Offerteformulier", "Schema.org", "Google Maps"],
   },
   {
     initials: "AK",
@@ -68,7 +68,7 @@ const STUDIES: Study[] = [
     sector: "Dames- en herenkapsalon · Alphen aan den Rijn",
     kpis: [
       { to: 7, label: "Dagen live" },
-      { to: 40, prefix: "+", label: "Procent boekingen" },
+      { to: 40, prefix: "+", suffix: "%", label: "Meer boekingen" },
       { to: 750, prefix: "€", label: "Investering" },
     ],
     url: "Appies Kniphof",
@@ -77,8 +77,8 @@ const STUDIES: Study[] = [
     uitdaging:
       "Appie wilde stoppen met visitekaartjes en losse WhatsApp-boekingen. Klanten konden hem niet vinden op Google; Instagram trok bezoekers maar converteerde niet.",
     oplossing:
-      "Een strakke één-pagina-site met directe koppeling naar een online boekingstool, openingstijden, Maps en reviews. SEO op “barbershop Leiden” — binnen 6 weken op pagina 1.",
-    tech: ["HTML5/CSS3", "Vanilla JS", "Calendly", "Maps", "Reviews", "Netlify"],
+      "Een strakke één-pagina-site met een eigen afspraakmodule, openingstijden, het team, beoordelingen en een kaart. Zo boeken klanten in een paar tikken.",
+    tech: ["HTML5/CSS3", "JavaScript", "Afspraakmodule", "Google Maps", "Schema.org"],
   },
 ];
 
@@ -112,7 +112,7 @@ function Portfolio() {
           <div className="mx-auto max-w-[1600px]">
             <Reveal>
               <div className="text-sm uppercase tracking-[0.2em] text-ink-soft">{s.sector}</div>
-              <h2 className="mt-3 font-display text-5xl leading-[1.02] text-ink md:text-8xl">
+              <h2 className="mt-3 font-display text-4xl md:text-6xl xl:text-7xl leading-[1.02] text-ink">
                 {s.name}
               </h2>
             </Reveal>
@@ -131,9 +131,9 @@ function Portfolio() {
                   {s.kpis.map((k) => (
                     <div key={k.label}>
                       <div className="font-display text-4xl text-accent md:text-6xl">
-                        <CountUp to={k.to} prefix={k.prefix} />
+                        <CountUp to={k.to} prefix={k.prefix} suffix={k.suffix} />
                       </div>
-                      <div className="mt-1 text-xs uppercase tracking-[0.1em] text-ink-soft">
+                      <div className="mt-1 text-xs uppercase tracking-[0.2em] text-ink-soft">
                         {k.label}
                       </div>
                     </div>

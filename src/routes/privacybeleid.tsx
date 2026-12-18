@@ -19,7 +19,7 @@ function Privacybeleid() {
       <div className="mx-auto max-w-3xl">
         <Reveal>
           <h1 className="font-display text-5xl text-ink md:text-6xl">Privacybeleid</h1>
-          <p className="mt-4 text-sm text-ink-faint">Laatst bijgewerkt: juni 2026</p>
+          <p className="mt-4 text-sm text-ink-faint">Laatst bijgewerkt: december 2026</p>
         </Reveal>
 
         <div className="mt-12 space-y-10 text-ink-soft leading-relaxed">

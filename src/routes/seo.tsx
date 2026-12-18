@@ -46,7 +46,7 @@ const GEWONE_TAAL: Record<string, { kop: string; hulp: string }> = {
     hulp: "Zodat ChatGPT en Google je kunnen noemen in hun antwoorden.",
   },
   "Content & meten": {
-    kop: "Goede teksten en kijken wat werkt",
+    kop: "Goede teksten en meten wat werkt",
     hulp: "We zien hoeveel mensen komen en wat ze doen, en verbeteren daarop.",
   },
 };
@@ -66,10 +66,9 @@ function SeoPage() {
           </h1>
           <Reveal delay={0.3}>
             <p className="mt-8 max-w-2xl text-lg text-ink-soft">
-              Een mooie website helpt niet als niemand hem ziet.{" "}
-              <strong className="text-ink">SEO</strong> is gewoon: ervoor zorgen dat mensen jouw
-              bedrijf vinden zodra ze zoeken naar wat jij doet. Zonder dat je per klik betaalt. Bij
-              elke website is een stevige basis inbegrepen.
+              Een mooie website helpt niet als niemand hem ziet. SEO is gewoon: ervoor zorgen dat
+              mensen jouw bedrijf vinden zodra ze zoeken naar wat jij doet, zonder dat je per klik
+              betaalt. Bij elke website is een stevige basis inbegrepen.
             </p>
           </Reveal>
         </div>
@@ -79,7 +78,7 @@ function SeoPage() {
       <section className="bg-surface px-6 py-20 md:py-32 lg:px-12">
         <div className="mx-auto max-w-[1600px]">
           <SectionLabel>Zie het zelf</SectionLabel>
-          <h2 className="mt-6 max-w-3xl font-display text-4xl leading-[1.05] text-ink md:text-6xl">
+          <h2 className="mt-6 max-w-3xl font-display text-4xl md:text-6xl xl:text-7xl leading-[1.05] text-ink">
             Zo ziet jouw bedrijf eruit <span className="italic text-accent">als iemand zoekt.</span>
           </h2>
           <p className="mb-12 mt-5 max-w-2xl text-ink-soft">
@@ -94,7 +93,7 @@ function SeoPage() {
       <section className="bg-background px-6 py-20 md:py-32 lg:px-12">
         <div className="mx-auto max-w-[1600px]">
           <SectionLabel>Zoeken verandert</SectionLabel>
-          <h2 className="mt-6 font-display text-4xl leading-[1.05] text-ink md:text-6xl">
+          <h2 className="mt-6 font-display text-4xl md:text-6xl xl:text-7xl leading-[1.05] text-ink">
             Niet alleen Google. <span className="italic text-accent">Ook AI.</span>
           </h2>
           <p className="mb-12 mt-5 max-w-2xl text-ink-soft">
@@ -109,7 +108,7 @@ function SeoPage() {
       <section className="bg-surface px-6 py-20 md:py-32 lg:px-12">
         <div className="mx-auto max-w-[1600px]">
           <SectionLabel>Wat wij doen</SectionLabel>
-          <h2 className="mt-6 font-display text-4xl leading-[1.05] text-ink md:text-6xl">
+          <h2 className="mt-6 font-display text-4xl md:text-6xl xl:text-7xl leading-[1.05] text-ink">
             Vijf dingen, <span className="italic text-accent">stap voor stap.</span>
           </h2>
           <ol className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
@@ -129,8 +128,8 @@ function SeoPage() {
                     <h3 className="mt-4 font-display text-2xl leading-tight text-ink">
                       {g?.kop ?? t}
                     </h3>
-                    <p className="mt-2 text-[15px] leading-snug text-ink-soft">{g?.hulp ?? b}</p>
-                    <p className="mt-3 border-t border-ink/10 pt-3 text-[12px] uppercase tracking-[0.06em] text-ink-soft [overflow-wrap:anywhere]">
+                    <p className="mt-2 text-sm leading-snug text-ink-soft">{g?.hulp ?? b}</p>
+                    <p className="mt-3 border-t border-ink/10 pt-3 text-sm uppercase tracking-[0.2em] text-ink-soft [overflow-wrap:anywhere]">
                       {t}
                     </p>
                   </SpotlightCard>
@@ -146,9 +145,7 @@ function SeoPage() {
         <div className="mx-auto grid max-w-[1600px] gap-6 md:grid-cols-2">
           <Reveal>
             <div className="h-full rounded-3xl border border-ink/10 bg-surface/50 p-8 md:p-10">
-              <div className="text-sm font-semibold uppercase tracking-[0.18em] text-accent">
-                Inbegrepen
-              </div>
+              <div className="text-sm uppercase tracking-[0.2em] text-accent">Inbegrepen</div>
               <h3 className="mt-3 font-display text-3xl text-ink md:text-4xl">Bij elke website</h3>
               <ul className="mt-6 space-y-3">
                 {[
@@ -156,7 +153,7 @@ function SeoPage() {
                   "Basisoptimalisatie voor zoekmachines en AI-zoekdiensten",
                 ].map((x) => (
                   <li key={x} className="flex items-start gap-3 text-ink">
-                    <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-[11px] text-white">
+                    <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-sm text-white">
                       ✓
                     </span>
                     {x}
@@ -167,9 +164,7 @@ function SeoPage() {
           </Reveal>
           <Reveal delay={0.1}>
             <div className="h-full rounded-3xl border border-ink/10 bg-background p-8 md:p-10">
-              <div className="text-sm font-semibold uppercase tracking-[0.18em] text-ink-soft">
-                Extra
-              </div>
+              <div className="text-sm uppercase tracking-[0.2em] text-ink-soft">Extra</div>
               <h3 className="mt-3 font-display text-3xl text-ink md:text-4xl">Verder groeien</h3>
               <ul className="mt-6 space-y-3">
                 {[
@@ -179,7 +174,7 @@ function SeoPage() {
                   "Social ads",
                 ].map((x) => (
                   <li key={x} className="flex items-start gap-3 text-ink">
-                    <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-ink/25 text-[11px]" />
+                    <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-ink/25 text-sm" />
                     {x}
                   </li>
                 ))}
@@ -194,7 +189,7 @@ function SeoPage() {
 
       <section className="bg-ink px-6 py-24 text-background md:py-36 lg:px-12">
         <div className="mx-auto max-w-[1600px]">
-          <h2 className="font-display text-5xl leading-[1.05] md:text-7xl xl:text-8xl">
+          <h2 className="font-display text-4xl md:text-6xl xl:text-7xl leading-[1.05]">
             Gevonden worden? <br />
             <span className="italic text-accent">Wij helpen.</span>
           </h2>

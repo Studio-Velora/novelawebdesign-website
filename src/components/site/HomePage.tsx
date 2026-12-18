@@ -71,7 +71,7 @@ export function HomePage({ level = 1 }: { level?: number }) {
           <div className="grid gap-16 md:grid-cols-2">
             <div className="md:sticky md:top-32 md:self-start">
               <SectionLabel>Over ons</SectionLabel>
-              <h2 className="mt-8 font-display text-5xl leading-[1.05] text-ink md:text-7xl xl:text-8xl">
+              <h2 className="mt-8 font-display text-4xl md:text-6xl xl:text-7xl leading-[1.05] text-ink">
                 <RevealWords text="Gebouwd voor" /> <br />
                 <span className="italic">
                   <RevealWords text="lokale" wordClassName="text-accent" />
@@ -128,7 +128,7 @@ export function HomePage({ level = 1 }: { level?: number }) {
           <div className="mb-16 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div>
               <SectionLabel>Mogelijkheden</SectionLabel>
-              <h2 className="mt-6 font-display text-5xl leading-[1.05] text-ink md:text-7xl xl:text-8xl">
+              <h2 className="mt-6 font-display text-4xl md:text-6xl xl:text-7xl leading-[1.05] text-ink">
                 Alles mogelijk. <br />
                 <span className="italic text-accent">Niets te veel.</span>
               </h2>
@@ -166,8 +166,8 @@ export function HomePage({ level = 1 }: { level?: number }) {
         <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
           <div className="grid gap-16 md:grid-cols-2">
             <div className="min-w-0 md:sticky md:top-32 md:self-start">
-              <SectionLabel>SEO · GEO · AEO</SectionLabel>
-              <h2 className="mt-8 font-display text-4xl leading-[1.05] text-ink sm:text-5xl md:text-7xl xl:text-8xl">
+              <SectionLabel>Gevonden worden</SectionLabel>
+              <h2 className="mt-8 font-display text-4xl md:text-6xl xl:text-7xl leading-[1.05] text-ink">
                 Gevonden worden <br />
                 <span className="italic text-accent">op Google.</span>
               </h2>
@@ -214,7 +214,7 @@ export function HomePage({ level = 1 }: { level?: number }) {
         <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
           <div className="mb-20">
             <SectionLabel>Werkwijze</SectionLabel>
-            <h2 className="mt-6 font-display text-5xl leading-[1.05] text-ink md:text-7xl xl:text-8xl">
+            <h2 className="mt-6 font-display text-4xl md:text-6xl xl:text-7xl leading-[1.05] text-ink">
               Van gesprek <br />
               <span className="italic">tot </span>
               <span className="italic text-accent">live website.</span>
@@ -229,7 +229,7 @@ export function HomePage({ level = 1 }: { level?: number }) {
         <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
           <div className="mb-16">
             <SectionLabel>Voor wie</SectionLabel>
-            <h2 className="mt-6 font-display text-5xl leading-[1.05] text-ink md:text-7xl xl:text-8xl">
+            <h2 className="mt-6 font-display text-4xl md:text-6xl xl:text-7xl leading-[1.05] text-ink">
               Welke bedrijven <br />
               <span className="italic text-accent">helpen wij?</span>
             </h2>
@@ -275,7 +275,7 @@ export function HomePage({ level = 1 }: { level?: number }) {
           <SectionLabel>
             <span className="text-background/60">Onze belofte</span>
           </SectionLabel>
-          <h2 className="mt-6 font-display text-5xl leading-[1.05] md:text-7xl xl:text-8xl">
+          <h2 className="mt-6 font-display text-4xl md:text-6xl xl:text-7xl leading-[1.05]">
             Duidelijke afspraken, <span className="italic text-accent">vooraf.</span>
           </h2>
           <div className="mt-16 grid gap-4 md:grid-cols-4">
@@ -302,7 +302,7 @@ export function HomePage({ level = 1 }: { level?: number }) {
       <section className="bg-background py-32 md:py-48">
         <div className="mx-auto max-w-[1100px] px-6 lg:px-10">
           <SectionLabel>FAQ</SectionLabel>
-          <h2 className="mt-6 font-display text-5xl leading-[1.05] text-ink md:text-7xl xl:text-8xl">
+          <h2 className="mt-6 font-display text-4xl md:text-6xl xl:text-7xl leading-[1.05] text-ink">
             Veelgestelde <span className="italic text-accent">vragen.</span>
           </h2>
           <div className="mt-16">

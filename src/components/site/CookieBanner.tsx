@@ -55,13 +55,13 @@ export function CookieBanner() {
       <div className="mt-3 flex gap-3 md:mt-4">
         <button
           onClick={accept}
-          className="min-h-11 flex-1 rounded-full bg-accent-deep px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+          className="min-h-11 flex-1 rounded-full bg-accent-deep px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
         >
           Accepteren
         </button>
         <button
           onClick={decline}
-          className="min-h-11 flex-1 rounded-full border border-ink/15 px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-ink/5"
+          className="min-h-11 flex-1 rounded-full border border-ink/15 px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-ink/5"
         >
           Alleen functioneel
         </button>

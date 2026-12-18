@@ -71,7 +71,7 @@ export function Preloader({ onReady, onDone }: { onReady: () => void; onDone: ()
         <div className="h-px w-full bg-background/20">
           <div className="h-px bg-accent" style={{ width: `${n}%` }} />
         </div>
-        <div className="mt-3 flex justify-between text-xs uppercase tracking-[0.25em] text-background/60">
+        <div className="mt-3 flex justify-between text-xs uppercase tracking-[0.2em] text-background/60">
           <span>Webdesign studio</span>
           <span className="tabular-nums">{n}</span>
         </div>
@@ -269,8 +269,8 @@ export function PinnedGallery() {
     <section ref={ref} className="relative h-[320vh] bg-surface">
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
         <div className="mx-auto w-full max-w-[1600px] px-6 lg:px-12">
-          <div className="text-base uppercase tracking-[0.24em] text-ink-soft">Elke branche</div>
-          <h2 className="mt-4 font-display text-5xl leading-[1.02] text-ink md:text-7xl xl:text-8xl">
+          <div className="text-base uppercase tracking-[0.2em] text-ink-soft">Elke branche</div>
+          <h2 className="mt-4 font-display text-4xl md:text-6xl xl:text-7xl leading-[1.02] text-ink">
             Eén studio, <span className="italic text-accent">elke stijl.</span>
           </h2>
         </div>

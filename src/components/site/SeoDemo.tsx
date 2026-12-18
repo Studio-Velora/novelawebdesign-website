@@ -128,7 +128,7 @@ export function ZoekDemo() {
                 <span className="min-w-0 flex-1">
                   <span className="block font-display text-xl leading-tight">{o.naam}</span>
                   <span
-                    className={`mt-0.5 block text-[14px] leading-snug ${actief ? "text-background/75" : "text-ink-soft"}`}
+                    className={`mt-0.5 block text-sm leading-snug ${actief ? "text-background/75" : "text-ink-soft"}`}
                   >
                     {o.uitleg}
                   </span>
@@ -166,9 +166,7 @@ export function ZoekDemo() {
                 className="rounded-2xl border border-accent/40 bg-accent/[0.04] p-4"
                 transition={{ type: "spring", stiffness: 320, damping: 30 }}
               >
-                <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
-                  Jouw bedrijf
-                </span>
+                <span className="micro mb-2 block text-accent">Jouw bedrijf</span>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[#4d5156]">
                   <span className="max-w-full truncate">{slug}.nl</span>
                   <AnimatePresence>
@@ -222,7 +220,7 @@ export function ZoekDemo() {
             </AnimatePresence>
           </div>
         </div>
-        <div className="mt-3 text-center text-[14px] text-ink-soft">
+        <div className="mt-3 text-center text-sm text-ink-soft">
           Een voorbeeld ter illustratie. Wij beloven geen plek in de lijst.
         </div>
       </div>
@@ -307,12 +305,12 @@ export function SoortenUitleg() {
         >
           <div>
             <div className="text-sm uppercase tracking-[0.2em] text-ink-soft">Vakterm: {s.afk}</div>
-            <h3 className="mt-2 font-display text-4xl leading-[1.05] text-ink md:text-5xl">
+            <h3 className="mt-2 font-display text-3xl leading-[1.05] text-ink md:text-4xl">
               {s.kort}
             </h3>
             <p className="mt-4 text-lg text-ink-soft">{s.wat}</p>
             <p className="mt-4 rounded-2xl border border-ink/10 bg-background p-4 text-ink">
-              <span className="font-semibold text-accent">Zo merk je het: </span>
+              <span className="text-accent">Zo merk je het: </span>
               {s.voorbeeld}
             </p>
           </div>

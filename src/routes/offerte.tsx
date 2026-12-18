@@ -298,7 +298,7 @@ function Offerte() {
                     <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-accent text-3xl text-accent-foreground">
                       ✓
                     </div>
-                    <h2 className="mt-6 font-display text-4xl text-ink md:text-5xl">
+                    <h2 className="mt-6 font-display text-4xl md:text-6xl xl:text-7xl text-ink">
                       Dankjewel{data.name.trim() ? `, ${data.name.trim().split(" ")[0]}` : ""}!
                     </h2>
                     <p className="mt-4 text-ink-soft">
@@ -394,7 +394,7 @@ function Offerte() {
                         <h3 className="font-display text-3xl text-ink md:text-4xl">
                           Waar bereiken wij je?
                         </h3>
-                        <div className="rounded-2xl border border-ink/10 bg-surface/40 p-4 text-[15px] text-ink-soft">
+                        <div className="rounded-2xl border border-ink/10 bg-surface/40 p-4 text-sm text-ink-soft">
                           <span className="font-semibold text-ink">Dit sturen we mee: </span>
                           {data.type || "geen soort project gekozen"}
                           {data.features.length > 0 &&
@@ -433,13 +433,13 @@ function Offerte() {
                         {verzendFout && (
                           <div
                             role="alert"
-                            className="rounded-2xl border border-red-300 bg-red-50 p-4 text-[15px] text-red-800"
+                            className="rounded-2xl border border-red-300 bg-red-50 p-4 text-sm text-red-800"
                           >
                             Versturen is niet gelukt. Probeer het nog eens, of bel of app ons op +31
                             6 11 27 76 32.
                           </div>
                         )}
-                        <p className="text-[14px] text-ink-soft">
+                        <p className="text-sm text-ink-soft">
                           We gebruiken je gegevens alleen om je te antwoorden.{" "}
                           <Link to="/privacybeleid" className="underline underline-offset-2">
                             Privacybeleid

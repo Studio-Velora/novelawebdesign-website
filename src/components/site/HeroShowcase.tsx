@@ -249,11 +249,11 @@ export function HeroShowcase() {
 
         {/* zwevende chips met diepte */}
         <Chip className="-left-1 -bottom-5 hidden sm:-left-8 sm:block" depth={90} delay={1.4}>
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/15 font-display text-sm font-bold text-emerald-700">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/15 font-display text-sm font-semibold text-emerald-700">
             <Smartphone className="h-4 w-4" aria-hidden />
           </span>
           <span className="leading-tight">
-            <span className="block text-[11px] font-semibold text-black">Mobiel eerst</span>
+            <span className="block text-[11px] font-semibold text-black">Mobile-first</span>
             <span className="block text-[10px] text-black/50">Ontworpen voor je telefoon</span>
           </span>
         </Chip>

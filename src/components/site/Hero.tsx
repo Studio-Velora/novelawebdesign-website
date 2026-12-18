@@ -31,7 +31,7 @@ export function Hero({ level = 1, ready = true }: { level?: number; ready?: bool
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.8 }}
-              className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-ink-soft"
+              className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-ink-soft"
             >
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
@@ -58,8 +58,8 @@ export function Hero({ level = 1, ready = true }: { level?: number; ready?: bool
               transition={{ delay: 1.1, duration: 0.8 }}
               className="mt-8 max-w-2xl text-lg text-ink-soft xl:text-xl"
             >
-              Wij helpen ondernemers en bedrijven schaalbare digitale producten bouwen — met
-              doordacht design en zorgvuldige ontwikkeling.
+              Wij bouwen snelle websites en webshops voor ondernemers, met doordacht design en
+              zorgvuldige ontwikkeling.
             </motion.p>
 
             <motion.div
@@ -122,7 +122,7 @@ export function Hero({ level = 1, ready = true }: { level?: number; ready?: bool
               <span className="text-ink-soft">excl. btw</span>
             </span>
             <span className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-surface/70 px-4 py-2 text-sm text-ink-soft shadow-sm">
-              <span className="font-bold text-emerald-600">✓</span> SEO inbegrepen
+              <span className="font-semibold text-emerald-600">✓</span> SEO inbegrepen
             </span>
           </div>
         </motion.div>
