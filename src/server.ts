@@ -7,6 +7,16 @@ type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
 };
 
+// Alles gaat naar www.novelawebdesign.nl. Vercel regelt dat nu deels zelf (de regel in vercel.json
+// slaat de homepage van studiovelora.nl over); op Cloudflare valt dat weg, dus staat het ook hier.
+const DOORSTUREN = new Set(["novelawebdesign.nl", "studiovelora.nl", "www.studiovelora.nl"]);
+
+function omleidingNaarWww(request: Request): Response | undefined {
+  const url = new URL(request.url);
+  if (!DOORSTUREN.has(url.hostname)) return undefined;
+  return Response.redirect(`https://www.novelawebdesign.nl${url.pathname}${url.search}`, 301);
+}
+
 let serverEntryPromise: Promise<ServerEntry> | undefined;
 
 async function getServerEntry(): Promise<ServerEntry> {
@@ -40,6 +50,9 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const omleiding = omleidingNaarWww(request);
+      if (omleiding) return omleiding;
+
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

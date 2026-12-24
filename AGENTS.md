@@ -3,7 +3,7 @@
 <!-- STUDIO-VELORA:BEGIN -->
 ## Project (Studio Velora)
 
-Onze eigen website, novelawebdesign.nl. studiovelora.nl stuurt hierheen door (`vercel.json`). Stack: TanStack Start (React 19, Vite), Tailwind CSS, shadcn/ui; gebouwd met Lovable. Hosting: Vercel (`nitro: { preset: "vercel" }` in `vite.config.ts`). Wordt verhuisd naar Cloudflare, zie taak 01 in `systeem-team-taken`.
+Onze eigen website, novelawebdesign.nl. studiovelora.nl stuurt hierheen door (`src/server.ts`, en zolang we op Vercel zitten ook `vercel.json`). Stack: TanStack Start (React 19, Vite), Tailwind CSS, shadcn/ui; gebouwd met Lovable. Hosting: nog Vercel, wordt Cloudflare Workers (taak 01 in `systeem-team-taken`). `vite.config.ts` kiest zelf: op Vercel bouwt hij voor Vercel, overal anders voor Cloudflare (`wrangler.jsonc`).
 
 ### Commando's
 - `bun install`, `bun run dev`, `bun run build`, `bun run lint`
