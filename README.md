@@ -26,6 +26,4 @@ Daarna lokaal draaien zoals op Cloudflare: `npx wrangler dev -c .output/server/w
 - `src/components/`: eigen componenten (`src/components/ui/` zijn standaard shadcn-componenten)
 - `public/`: afbeeldingen en andere statische bestanden
 
-`netlify.toml` is een oude Netlify-koppeling; opruimen staat als taak 04 in `systeem-team-taken`.
-
 Handboek voor het hele bouwproces: repo `Studio-Velora/systeem-website-bouw-proces`. Openstaande teamtaken: `Studio-Velora/systeem-team-taken`.

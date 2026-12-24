@@ -23,5 +23,4 @@ Onze eigen website, novelawebdesign.nl. studiovelora.nl stuurt hierheen door (`s
 - Grotere wijzigingen in een branch met een PR, niet direct op `main`.
 - Geen API-sleutels, wachtwoorden of tokens in de code; die horen in omgevingsvariabelen.
 - Teksten op de site zijn Nederlands.
-- `netlify.toml` is een oude Netlify-koppeling; opruimen staat als taak 04 in `systeem-team-taken`.
 <!-- STUDIO-VELORA:END -->
