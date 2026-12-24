@@ -6,8 +6,17 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// Vercel zet VERCEL=1 tijdens de build. Zo blijft de site daar werken tot het domein naar
+// Cloudflare is verhuisd (taak 01 in systeem-team-taken). Daarna mag alleen "cloudflare-module"
+// overblijven. Haal `nitro` niet weg: buiten Lovable wordt er dan geen server gebouwd.
+const preset = process.env.VERCEL ? "vercel" : "cloudflare-module";
+
 export default defineConfig({
-  nitro: { preset: "vercel" },
+  nitro: {
+    preset,
+    // Vult wrangler.jsonc aan tot .output/server/wrangler.json; `npx wrangler deploy` gebruikt die.
+    cloudflare: { nodeCompat: true, deployConfig: true },
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
